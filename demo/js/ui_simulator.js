@@ -1,8 +1,8 @@
-function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
-function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return typeof key === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != typeof t || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
 var instance;
 class UISimulator {
   /** private properties */
@@ -220,7 +220,6 @@ class UISimulator {
     // { title: '신분증 사본탐지 신뢰도', value: 'fd_confidence' },
     // { title: '신분증 사본탐지 결과 (REAL : 실물, FAKE : 가짜)', value: 'id_truth' },
     ]);
-
     if (!!!onClickStartCallback || !!!onClickRestartCallback) {
       throw new Error('onClick callback function parameter is not exist');
     }
@@ -234,6 +233,7 @@ class UISimulator {
   }
   __bindEventListener() {
     window.onload = () => {
+      var _document$getElementB;
       document.querySelectorAll('.settings-section input').forEach(input => {
         input.addEventListener('keyup', this.__saveSettingsHandler);
         input.addEventListener('change', this.__saveSettingsHandler);
@@ -522,6 +522,26 @@ class UISimulator {
         this.__settings.rotationDegree = e.target.value;
         this.__saveSettingsHandler();
       });
+      (_document$getElementB = document.getElementById('read-camera-orientation')) === null || _document$getElementB === void 0 ? void 0 : _document$getElementB.addEventListener('click', () => {
+        var _video$srcObject, _orientation$angle, _orientation$type;
+        var output = document.getElementById('camera-orientation-info');
+        var video = document.querySelector('video[data-useb-ocr="video"]');
+        var track = video === null || video === void 0 ? void 0 : (_video$srcObject = video.srcObject) === null || _video$srcObject === void 0 ? void 0 : _video$srcObject.getVideoTracks()[0];
+        if (!track) {
+          output.value = '카메라를 켠 상태에서 확인해 주세요.';
+          return;
+        }
+        var _window = window,
+          screen = _window.screen,
+          innerWidth = _window.innerWidth,
+          innerHeight = _window.innerHeight,
+          devicePixelRatio = _window.devicePixelRatio;
+        var orientation = screen.orientation;
+        var angle = (_orientation$angle = orientation === null || orientation === void 0 ? void 0 : orientation.angle) !== null && _orientation$angle !== void 0 ? _orientation$angle : window.orientation;
+        var _track$getSettings = track.getSettings(),
+          facingMode = _track$getSettings.facingMode;
+        output.value = ["\uD654\uBA74 ".concat((_orientation$type = orientation === null || orientation === void 0 ? void 0 : orientation.type) !== null && _orientation$type !== void 0 ? _orientation$type : '미제공', " ").concat(Number.isFinite(angle) ? "".concat(angle, "\xB0") : '미제공'), "\uC2A4\uD06C\uB9B0 ".concat(screen.width, "\xD7").concat(screen.height, " \xB7 DPR ").concat(devicePixelRatio), "\uCC3D ".concat(innerWidth, "\xD7").concat(innerHeight, " \xB7 iPhone UA ").concat(navigator.userAgent.includes('(iPhone;') ? '있음' : '없음'), "\uCE74\uBA54\uB77C ".concat(facingMode !== null && facingMode !== void 0 ? facingMode : '미제공', " \xB7 \uC601\uC0C1 ").concat(video.videoWidth, "\xD7").concat(video.videoHeight), "\uBBF8\uB9AC\uBCF4\uAE30 ".concat(video.style.transform || '0°', " \xB7 CSS ").concat(getComputedStyle(video).transform)].join(' · ');
+      });
       document.getElementById('camera-resolution-criteria').addEventListener('change', e => {
         this.__settings.cameraResolutionCriteria = e.target.value;
         this.__saveSettingsHandler();
@@ -588,7 +608,9 @@ class UISimulator {
           document.getElementById('resolution-custom').style.display = 'none';
           var source = document.getElementById('resolution-template').value.split('x');
           var target = [document.getElementById('resolution-width'), document.getElementById('resolution-height')];
-          [target[0].value, target[1].value] = [source[0], source[1]];
+          var _ref = [source[0], source[1]];
+          target[0].value = _ref[0];
+          target[1].value = _ref[1];
         }
         this.__saveSettingsHandler();
       });
@@ -605,7 +627,10 @@ class UISimulator {
       });
       document.getElementById('resolution-reverse-button').addEventListener('click', () => {
         var arr = [document.getElementById('resolution-width'), document.getElementById('resolution-height')];
-        [arr[0].value, arr[1].value] = [arr[1].value, arr[0].value]; // swap
+        // swap
+        var _ref2 = [arr[1].value, arr[0].value];
+        arr[0].value = _ref2[0];
+        arr[1].value = _ref2[1];
         this.__saveSettingsHandler();
       });
       document.getElementById('save-settings').addEventListener('click', event => {
@@ -682,7 +707,6 @@ class UISimulator {
           if (e.target.id === 'alient-back') {
             this.__settings.useFaceImage = false; // 외국인등록증 뒷면은 얼굴 없음
           }
-
           this.__onClickStart();
           document.querySelector('#card-select-section').style.display = 'none';
           document.querySelector('#simulator-section').style.display = 'block';

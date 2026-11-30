@@ -1,18 +1,24 @@
-function _readOnlyError(name) { throw new TypeError("\"" + name + "\" is read-only"); }
-function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
-function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return typeof key === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != typeof t || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 /* eslint-disable */
 /* global-module */
-import detector from './helpers/detector.js?ver=v1.40.10';
-import usebOCRWASMParser from './helpers/useb-ocr-wasm-parser.js?ver=v1.40.10';
-import usebOCRAPIParser from './helpers/useb-ocr-api-parser.js?ver=v1.40.10';
-import { isSupportWasm, measure, simd } from './helpers/wasm-feature-detect.js?ver=v1.40.10';
-import ImageUtil from './helpers/image-util.js?ver=v1.40.10';
+import detector from './helpers/detector.js?ver=v1.40.11';
+import { isDuoRearCamera, observeDuoCamera } from './helpers/duo-camera.js?ver=v1.40.11';
+import usebOCRWASMParser from './helpers/useb-ocr-wasm-parser.js?ver=v1.40.11';
+import usebOCRAPIParser from './helpers/useb-ocr-api-parser.js?ver=v1.40.11';
+import { isSupportWasm, measure, simd } from './helpers/wasm-feature-detect.js?ver=v1.40.11';
+import ImageUtil from './helpers/image-util.js?ver=v1.40.11';
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -44,7 +50,7 @@ function fetchQuramGlueSource(_x4, _x5) {
 function _fetchQuramGlueSource() {
   _fetchQuramGlueSource = _asyncToGenerator(function* (resourceUrl, resourceFileName) {
     var fetchResource = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : fetch;
-    return loadQuramResource( /*#__PURE__*/_asyncToGenerator(function* () {
+    return loadQuramResource(/*#__PURE__*/_asyncToGenerator(function* () {
       var response = yield fetchResource(resourceUrl);
       if (!response.ok) throw new Error("HTTP ".concat(response.status));
       return response.text();
@@ -247,7 +253,6 @@ var OPTION_TEMPLATE = new Object({
     // OCR완료(사본판별 ON) : 초록
     ocr_failed: '#FA113D' // OCR실패 : 빨강
   },
-
   // 마스크 프레임 fill 컬러 변경 사용 여부
   useMaskFrameColorChange: true,
   // 마스크 프레임 옵션 (카메라 비디오 영역에서 인식 프레임만 보이게 하고 나머지를 덮어쓰는 프레임 영역)
@@ -280,7 +285,6 @@ var OPTION_TEMPLATE = new Object({
     // OCR완료(사본판별 ON)
     ocr_failed: '#111111' // OCR실패
   },
-
   // 촬영옵션
   useAutoSwitchToServerMode: false,
   // 저사양 단말에서 서버OCR로 자동 전환 기능
@@ -302,7 +306,6 @@ var OPTION_TEMPLATE = new Object({
     // 버튼 테두리(stroke) 색상
     base_color: '#5e8fff' // 버튼 색상
   },
-
   resourceBaseUrl: window.location.origin,
   // wasm, data 파일 리소스 base 경로 (CDN 사용시 변경)
   deviceLabel: '',
@@ -364,7 +367,6 @@ var OPTION_TEMPLATE = new Object({
   // ServerOCR 신분증 원본이미지 fake 처리 여부
   useRequestCameraBeforeModuleLoad: false // 카메라 권한 요청을 모듈 로드 전에 할지 여부 (기본값 false)
 });
-
 function defaultServerOCRPreprocessor(result) {
   return result;
 }
@@ -505,6 +507,8 @@ class UseBOCR {
     _defineProperty(this, "__cameraResourceRetryCount", 0);
     _defineProperty(this, "__requestAnimationFrameId", void 0);
     _defineProperty(this, "__stream", void 0);
+    _defineProperty(this, "__duoCamera", null);
+    _defineProperty(this, "__cameraScan", null);
     _defineProperty(this, "__destroyScannerCallback", null);
     _defineProperty(this, "__facingModeConstraint", 'environment');
     _defineProperty(this, "__uiOrientation", '');
@@ -580,17 +584,15 @@ class UseBOCR {
     return this.__options.ocrServerBaseUrl === 'https://quram.useb.co.kr';
   }
   showOCRLoadingUI() {
-    var {
-      preloadingUIWrap
-    } = detector.getOCRElements();
+    var _detector$getOCREleme = detector.getOCRElements(),
+      preloadingUIWrap = _detector$getOCREleme.preloadingUIWrap;
     if (preloadingUIWrap) {
       preloadingUIWrap.style.display = 'flex';
     }
   }
   hideOCRLoadingUI() {
-    var {
-      preloadingUIWrap
-    } = detector.getOCRElements();
+    var _detector$getOCREleme2 = detector.getOCRElements(),
+      preloadingUIWrap = _detector$getOCREleme2.preloadingUIWrap;
     if (preloadingUIWrap) {
       preloadingUIWrap.style.display = 'none';
     }
@@ -761,7 +763,10 @@ class UseBOCR {
           if (parseFloat(_this2.__options.switchToServerThreshold) === 0) return true;
 
           // 성능 측정값을 기준으로 WASM or Server
-          var [latencyPer100ms, measureReport] = yield measure();
+          var _yield$measure = yield measure(),
+            _yield$measure2 = _slicedToArray(_yield$measure, 2),
+            latencyPer100ms = _yield$measure2[0],
+            measureReport = _yield$measure2[1];
           _this2.__debug(measureReport);
           return latencyPer100ms > parseFloat(_this2.__options.switchToServerThreshold);
         } else {
@@ -779,7 +784,10 @@ class UseBOCR {
       void 0;
 
       // 퍼포먼스 체크
-      var [latencyPer100ms, measureReport] = yield measure();
+      var _yield$measure3 = yield measure(),
+        _yield$measure4 = _slicedToArray(_yield$measure3, 2),
+        latencyPer100ms = _yield$measure4[0],
+        measureReport = _yield$measure4[1];
       _this3.__debug(measureReport);
       var threshold = parseFloat(_this3.__options.switchToServerThreshold);
       if (latencyPer100ms > threshold) {
@@ -807,14 +815,14 @@ class UseBOCR {
     if (this.__backgroundWasmLoadingPromise) {
       return;
     }
-    this.__backgroundWasmLoadingPromise = initializeOCREngine.then( /*#__PURE__*/function () {
+    this.__backgroundWasmLoadingPromise = initializeOCREngine.then(/*#__PURE__*/function () {
       var _ref = _asyncToGenerator(function* (engine) {
         _this4.__OCREngine = engine;
         _this4.__OCREngine.onRuntimeInitialized = /*#__PURE__*/function () {
           var _ref2 = _asyncToGenerator(function* (_) {
             void 0;
           });
-          return function (_x11) {
+          return function (_x1) {
             return _ref2.apply(this, arguments);
           };
         }();
@@ -826,7 +834,7 @@ class UseBOCR {
         // 토글 UI동적 생성
         _this4.__showDelayedToggleButton();
       });
-      return function (_x10) {
+      return function (_x0) {
         return _ref.apply(this, arguments);
       };
     }()).catch(e => {
@@ -880,7 +888,6 @@ class UseBOCR {
       switchCheckbox.dataset.eventBound = 'false';
       // 기존 리스너는 once: true라서 자동으로 제거됨
     }
-
     var _this_ = this;
     var __onClickSwitchUI = /*#__PURE__*/function () {
       var _ref3 = _asyncToGenerator(function* (event) {
@@ -890,7 +897,7 @@ class UseBOCR {
         void 0;
         yield _this_.restartOCR(_this_.__ocrType, _this_.__onSuccess, _this_.__onFailure, _this_.__onInProgressChange, _this_.__serverOCRPreprocessor, true);
       });
-      return function __onClickSwitchUI(_x12) {
+      return function __onClickSwitchUI(_x10) {
         return _ref3.apply(this, arguments);
       };
     }();
@@ -936,6 +943,13 @@ class UseBOCR {
         return;
       }
       _this5.__isSwitchToServerMode = yield _this5.checkSwitchToServerMode();
+      if (_this5.__duoCamera) _this5.__closeCamera();
+      var scan = {
+        stopped: false,
+        onStop: null,
+        failure: null
+      };
+      _this5.__cameraScan = scan;
       _this5.__ocrType = type;
       _this5.__ssaMode = _this5.__ocrType.indexOf('-ssa') > -1;
       _this5.__onSuccess = onSuccess.bind(_this5);
@@ -965,9 +979,9 @@ class UseBOCR {
         if (_this5.__options.useRequestCameraBeforeModuleLoad) {
           yield _this5.__proceedCameraPermission();
           if (_this5.__isSwitchToServerMode) {
-            yield _this5.__startScanServer();
+            yield _this5.__startScanServer(scan);
           } else {
-            yield _this5.__startScanWasm();
+            yield _this5.__startScanWasm(scan);
           }
         } else {
           if (_this5.__isSwitchToServerMode) {
@@ -976,9 +990,9 @@ class UseBOCR {
             // if (this.isEncryptMode() && this.__isSupportWasm) {
             //   await this.__preloadingWasm(); // 서버모드 이지만 암호화 하기위해 wasm을 preloading 함
             // }
-            yield _this5.__startScanServerWithCamera();
+            yield _this5.__startScanServerWithCamera(scan);
           } else {
-            yield _this5.__startScanWasmWithCamera();
+            yield _this5.__startScanWasmWithCamera(scan);
           }
         }
       } catch (e) {
@@ -1009,7 +1023,7 @@ class UseBOCR {
   stopOCR() {
     var _this6 = this;
     return _asyncToGenerator(function* () {
-      return new Promise( /*#__PURE__*/function () {
+      return new Promise(/*#__PURE__*/function () {
         var _ref4 = _asyncToGenerator(function* (resolve) {
           yield _this6.cleanup();
           _this6.__closeCamera();
@@ -1017,7 +1031,7 @@ class UseBOCR {
           _this6.__onFailure = null;
           resolve();
         });
-        return function (_x13) {
+        return function (_x11) {
           return _ref4.apply(this, arguments);
         };
       }());
@@ -1058,7 +1072,7 @@ class UseBOCR {
       return new Promise((resolve, reject) => {
         var check = () => {
           var preloadingStatus = _this8.getPreloadingStatus();
-          setTimeout( /*#__PURE__*/_asyncToGenerator(function* () {
+          setTimeout(/*#__PURE__*/_asyncToGenerator(function* () {
             if (_this8.isPreloaded()) {
               resolve();
             } else if (!_this8.isPreloaded() && preloadingStatus === _this8.PRELOADING_STATUS.NOT_STARTED) {
@@ -1162,10 +1176,10 @@ class UseBOCR {
     };
     var handleResize = /*#__PURE__*/function () {
       var _ref6 = _asyncToGenerator(function* () {
-        if (!!!_this_.__ocrType) return;
+        _this_.__throttlingResizeTimer = null;
+        if (!_this_.__ocrType || _this_.__duoCamera) return;
         if (!_this_.__isInProgressHandleResize) {
           _this_.__isInProgressHandleResize = true;
-          _this_.__throttlingResizeTimer = null;
           void 0;
           _this_.__isInProgressHandleResize = false;
           yield _this_.restartOCR(_this_.__ocrType, _this_.__onSuccess, _this_.__onFailure, _this_.__onInProgressChange, _this_.__serverOCRPreprocessor);
@@ -1178,7 +1192,7 @@ class UseBOCR {
       };
     }();
     window.addEventListener('resize', /*#__PURE__*/_asyncToGenerator(function* () {
-      if (!!!_this_.__throttlingResizeTimer) {
+      if (!_this_.__duoCamera && !_this_.__throttlingResizeTimer) {
         _this_.__throttlingResizeTimer = setTimeout(handleResize, _this_.__throttlingResizeDelay);
       }
     }));
@@ -1270,18 +1284,18 @@ class UseBOCR {
   // }
 
   __setVideoResolution(videoElement) {
-    var _this10 = this;
+    var _this0 = this;
     return _asyncToGenerator(function* () {
       var isSupportedResolution = false;
       var resolutionText = 'not ready';
-      if (!_this10.__camSetComplete) {
+      if (!_this0.__camSetComplete) {
         return {
           isSupportedResolution,
           resolutionText
         };
       }
       if (videoElement.videoWidth === 0 && videoElement.videoHeight === 0) {
-        yield _this10.__changeStage(_this10.IN_PROGRESS.NOT_READY);
+        yield _this0.__changeStage(_this0.IN_PROGRESS.NOT_READY);
         return {
           isSupportedResolution,
           resolutionText
@@ -1298,8 +1312,8 @@ class UseBOCR {
         videoElement.srcObject = null;
         isSupportedResolution = false;
       }
-      _this10.__videoWidth = videoElement.videoWidth;
-      _this10.__videoHeight = videoElement.videoHeight;
+      _this0.__videoWidth = videoElement.videoWidth;
+      _this0.__videoHeight = videoElement.videoHeight;
       return {
         isSupportedResolution,
         resolutionText
@@ -1442,12 +1456,11 @@ class UseBOCR {
     return this.__OCREngine.getConfig();
   }
   __isVideoResolutionCompatible(videoElement) {
-    var _this11 = this;
+    var _this1 = this;
     return _asyncToGenerator(function* () {
-      var {
-        isSupportedResolution,
-        resolutionText
-      } = yield _this11.__setVideoResolution(videoElement);
+      var _yield$_this1$__setVi = yield _this1.__setVideoResolution(videoElement),
+        isSupportedResolution = _yield$_this1$__setVi.isSupportedResolution,
+        resolutionText = _yield$_this1$__setVi.resolutionText;
       if (!isSupportedResolution) {
         if (resolutionText !== 'not ready') {
           void 0;
@@ -1466,19 +1479,47 @@ class UseBOCR {
   __getMirrorMode() {
     return this.__options.mirrorMode;
   }
+  __applyVideoTransform(video, rotation) {
+    var mirror = this.__getMirrorMode() ? 'rotateY(180deg)' : '';
+    var rotate = [90, 270].includes(rotation) ? "rotate(".concat(rotation, "deg)") : '';
+    var transform = [mirror, rotate].filter(Boolean).join(' ');
+    this.__setStyle(video, {
+      '-webkit-transform': transform,
+      '-moz-transform': transform,
+      '-o-transform': transform,
+      '-ms-transform': transform,
+      transform
+    });
+  }
   __isServerOcrMode() {
     return this.__isSwitchToServerMode;
   }
+  __drawCameraCrop(canvas, video, sourceRect, width, height, rotation) {
+    var rotated = rotation === 270;
+    canvas.setAttribute('width', rotated ? height : width);
+    canvas.setAttribute('height', rotated ? width : height);
+    var context = canvas.getContext('2d', {
+      willReadFrequently: true
+    });
+    if (rotated) {
+      context.setTransform(0, -1, 1, 0, 0, width);
+    }
+    context.drawImage(video, ...sourceRect, 0, 0, width, height);
+    return context.getImageData(0, 0, canvas.width, canvas.height);
+  }
   __cropImageFromVideo() {
-    var _this12 = this;
+    var _this10 = this;
     return _asyncToGenerator(function* () {
-      if (!_this12.__camSetComplete) return [null, null, null];
-      var [calcResolution_w, calcResolution_h] = [_this12.__resolutionWidth, _this12.__resolutionHeight];
-      var {
-        video,
-        canvas,
-        rotationCanvas
-      } = detector.getOCRElements();
+      var camera = _this10.__duoCamera;
+      var frame = camera === null || camera === void 0 ? void 0 : camera.getFrame();
+      if (!_this10.__camSetComplete || camera && !frame) return [null, null, null];
+      var _ref8 = [_this10.__resolutionWidth, _this10.__resolutionHeight],
+        calcResolution_w = _ref8[0],
+        calcResolution_h = _ref8[1];
+      var _detector$getOCREleme3 = detector.getOCRElements(),
+        video = _detector$getOCREleme3.video,
+        canvas = _detector$getOCREleme3.canvas,
+        rotationCanvas = _detector$getOCREleme3.rotationCanvas;
       if (!video) {
         void 0;
         return [null, null, null];
@@ -1516,20 +1557,24 @@ class UseBOCR {
         void 0;
         return [null, null, null];
       }
-      var calcCropImageSizeWidth = _this12.__cropImageSizeWidth;
-      var calcCropImageSizeHeight = _this12.__cropImageSizeHeight;
-      var calcVideoOrientation = _this12.__videoOrientation;
-      var isAlienBack = _this12.__ocrType === 'alien-back';
-      if (_this12.__isRotated90or270) {
-        [calcCropImageSizeWidth, calcCropImageSizeHeight] = [calcCropImageSizeHeight, calcCropImageSizeWidth];
-        [calcResolution_w, calcResolution_h] = [calcResolution_h, calcResolution_w];
+      var calcCropImageSizeWidth = _this10.__cropImageSizeWidth;
+      var calcCropImageSizeHeight = _this10.__cropImageSizeHeight;
+      var calcVideoOrientation = _this10.__videoOrientation;
+      var isAlienBack = _this10.__ocrType === 'alien-back';
+      if (_this10.__isRotated90or270) {
+        var _ref9 = [calcCropImageSizeHeight, calcCropImageSizeWidth];
+        calcCropImageSizeWidth = _ref9[0];
+        calcCropImageSizeHeight = _ref9[1];
+        var _ref0 = [calcResolution_h, calcResolution_w];
+        calcResolution_w = _ref0[0];
+        calcResolution_h = _ref0[1];
         calcCanvas = rotationCanvas;
-        calcVideoOrientation = _this12.__videoOrientation === 'portrait' ? 'landscape' : 'portrait';
+        calcVideoOrientation = _this10.__videoOrientation === 'portrait' ? 'landscape' : 'portrait';
       }
       var calcMaxSWidth = 99999;
       var calcMaxSHeight = 99999;
-      if (_this12.__uiOrientation === 'portrait') {
-        if (calcVideoOrientation === _this12.__uiOrientation) {
+      if (_this10.__uiOrientation === 'portrait') {
+        if (calcVideoOrientation === _this10.__uiOrientation) {
           // 세로 UI / 세로 카메라
           calcMaxSWidth = calcVideoWidth;
           calcMaxSHeight = calcVideoHeight;
@@ -1538,7 +1583,7 @@ class UseBOCR {
           calcMaxSHeight = calcVideoHeight;
         }
       } else {
-        if (calcVideoOrientation === _this12.__uiOrientation) {
+        if (calcVideoOrientation === _this10.__uiOrientation) {
           // 가로 UI / 가로 카메라
           calcMaxSHeight = calcVideoHeight;
         } else {
@@ -1553,54 +1598,54 @@ class UseBOCR {
       var sHeight = Math.min(Math.round(calcCropImageSizeHeight * ratio), calcMaxSHeight);
       sx = Math.max(Math.round((calcVideoClientWidth - calcCropImageSizeWidth) / 2 * ratio), 0);
       sy = Math.max(Math.round((calcVideoClientHeight - calcCropImageSizeHeight) / 2 * ratio), 0);
-      if (_this12.__options.useOriginImageSquareRatio) {
+      if (_this10.__options.useOriginImageSquareRatio) {
         sx = sy = 0;
-        [sWidth, sHeight] = [Math.min(calcVideoWidth, calcResolution_w), Math.min(calcVideoHeight, calcResolution_h)];
+        var _ref1 = [Math.min(calcVideoWidth, calcResolution_w), Math.min(calcVideoHeight, calcResolution_h)];
+        sWidth = _ref1[0];
+        sHeight = _ref1[1];
       }
       if (isAlienBack) {
-        [calcResolution_w, calcResolution_h] = [calcResolution_h, calcResolution_w];
+        var _ref10 = [calcResolution_h, calcResolution_w];
+        calcResolution_w = _ref10[0];
+        calcResolution_h = _ref10[1];
       }
-      calcCanvas.setAttribute('width', calcResolution_w);
-      calcCanvas.setAttribute('height', calcResolution_h);
-      var calcContext = calcCanvas.getContext('2d', {
-        willReadFrequently: true
-      });
-      calcContext.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, calcResolution_w, calcResolution_h);
-      var imgData, imgDataUrl;
-      imgData = calcContext.getImageData(0, 0, calcResolution_w, calcResolution_h);
+      var imgData = _this10.__drawCameraCrop(calcCanvas, video, [sx, sy, sWidth, sHeight], calcResolution_w, calcResolution_h, frame === null || frame === void 0 ? void 0 : frame.rotation);
       var useDataURL = false;
       if (isAlienBack) {
         useDataURL = true;
       } else {
-        if (_this12.isEncryptMode() && !_this12.__isServerOcrMode()) {
+        if (_this10.isEncryptMode() && !_this10.__isServerOcrMode()) {
           void 0;
         } else {
           useDataURL = true;
         }
       }
-      imgDataUrl = useDataURL ? calcCanvas.toDataURL('image/jpeg') : '';
+      var imgDataUrl = useDataURL ? calcCanvas.toDataURL('image/jpeg') : '';
       if (isAlienBack) {
-        [imgData, imgDataUrl] = yield _this12.__rotate(imgData, imgDataUrl, 270);
+        var _yield$_this10$__rota = yield _this10.__rotate(imgData, imgDataUrl, 270);
+        var _yield$_this10$__rota2 = _slicedToArray(_yield$_this10$__rota, 2);
+        imgData = _yield$_this10$__rota2[0];
+        imgDataUrl = _yield$_this10$__rota2[1];
       }
-      if (_this12.__isRotated90or270) {
-        return yield _this12.__rotate(imgData, imgDataUrl, _this12.__getRotationDegree());
-      } else {
-        return [imgData, imgDataUrl];
-      }
+      if (camera && camera.getFrame() !== frame) return [null, null, null];
+      if (!camera && _this10.__isRotated90or270) return yield _this10.__rotate(imgData, imgDataUrl, _this10.__getRotationDegree());
+      return [imgData, imgDataUrl];
     })();
   }
   __cropFakeImageFromVideo() {
-    var _this13 = this;
+    var _this11 = this;
     return _asyncToGenerator(function* () {
-      if (!_this13.__camSetComplete) return [null, null, null];
+      var camera = _this11.__duoCamera;
+      var frame = camera === null || camera === void 0 ? void 0 : camera.getFrame();
+      if (!_this11.__camSetComplete || camera && !frame) return [null, null, null];
       var resolutionWidth = 1280;
       var resolutionHeight = 720;
-      var [calcResolution_w, calcResolution_h] = [resolutionWidth, resolutionHeight];
-      var {
-        video,
-        canvas,
-        rotationCanvas
-      } = detector.getOCRElements();
+      var calcResolution_w = resolutionWidth,
+        calcResolution_h = resolutionHeight;
+      var _detector$getOCREleme4 = detector.getOCRElements(),
+        video = _detector$getOCREleme4.video,
+        canvas = _detector$getOCREleme4.canvas,
+        rotationCanvas = _detector$getOCREleme4.rotationCanvas;
       if (!video) {
         void 0;
         return [null, null, null];
@@ -1638,20 +1683,24 @@ class UseBOCR {
         void 0;
         return [null, null, null];
       }
-      var calcCropImageSizeWidth = _this13.__cropImageSizeWidth;
-      var calcCropImageSizeHeight = _this13.__cropImageSizeHeight;
-      var calcVideoOrientation = _this13.__videoOrientation;
-      var isAlienBack = _this13.__ocrType === 'alien-back';
-      if (_this13.__isRotated90or270) {
-        [calcCropImageSizeWidth, calcCropImageSizeHeight] = [calcCropImageSizeHeight, calcCropImageSizeWidth];
-        [calcResolution_w, calcResolution_h] = [calcResolution_h, calcResolution_w];
+      var calcCropImageSizeWidth = _this11.__cropImageSizeWidth;
+      var calcCropImageSizeHeight = _this11.__cropImageSizeHeight;
+      var calcVideoOrientation = _this11.__videoOrientation;
+      var isAlienBack = _this11.__ocrType === 'alien-back';
+      if (_this11.__isRotated90or270) {
+        var _ref11 = [calcCropImageSizeHeight, calcCropImageSizeWidth];
+        calcCropImageSizeWidth = _ref11[0];
+        calcCropImageSizeHeight = _ref11[1];
+        var _ref12 = [calcResolution_h, calcResolution_w];
+        calcResolution_w = _ref12[0];
+        calcResolution_h = _ref12[1];
         calcCanvas = rotationCanvas;
-        calcVideoOrientation = _this13.__videoOrientation === 'portrait' ? 'landscape' : 'portrait';
+        calcVideoOrientation = _this11.__videoOrientation === 'portrait' ? 'landscape' : 'portrait';
       }
       var calcMaxSWidth = 99999;
       var calcMaxSHeight = 99999;
-      if (_this13.__uiOrientation === 'portrait') {
-        if (calcVideoOrientation === _this13.__uiOrientation) {
+      if (_this11.__uiOrientation === 'portrait') {
+        if (calcVideoOrientation === _this11.__uiOrientation) {
           // 세로 UI / 세로 카메라
           calcMaxSWidth = calcVideoWidth;
           calcMaxSHeight = calcVideoHeight;
@@ -1660,7 +1709,7 @@ class UseBOCR {
           calcMaxSHeight = calcVideoHeight;
         }
       } else {
-        if (calcVideoOrientation === _this13.__uiOrientation) {
+        if (calcVideoOrientation === _this11.__uiOrientation) {
           // 가로 UI / 가로 카메라
           calcMaxSHeight = calcVideoHeight;
         } else {
@@ -1675,43 +1724,40 @@ class UseBOCR {
       var sHeight = Math.min(Math.round(calcCropImageSizeHeight * ratio), calcMaxSHeight);
       sx = Math.max(Math.round((calcVideoClientWidth - calcCropImageSizeWidth) / 2 * ratio), 0);
       sy = Math.max(Math.round((calcVideoClientHeight - calcCropImageSizeHeight) / 2 * ratio), 0);
-      if (_this13.__options.useOriginImageSquareRatio) {
+      if (_this11.__options.useOriginImageSquareRatio) {
         sx = sy = 0;
-        [sWidth, sHeight] = [Math.min(calcVideoWidth, calcResolution_w), Math.min(calcVideoHeight, calcResolution_h)];
+        var _ref13 = [Math.min(calcVideoWidth, calcResolution_w), Math.min(calcVideoHeight, calcResolution_h)];
+        sWidth = _ref13[0];
+        sHeight = _ref13[1];
       }
       if (isAlienBack) {
-        [calcResolution_w, calcResolution_h] = [calcResolution_h, calcResolution_w];
+        var _ref14 = [calcResolution_h, calcResolution_w];
+        calcResolution_w = _ref14[0];
+        calcResolution_h = _ref14[1];
       }
       var shuffleCanvas = document.createElement('canvas');
-      var shuffleContext = shuffleCanvas.getContext('2d');
-      shuffleCanvas.setAttribute('width', calcResolution_w);
-      shuffleCanvas.setAttribute('height', calcResolution_h);
-      shuffleContext.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, calcResolution_w, calcResolution_h);
-      var imageData = shuffleContext.getImageData(0, 0, calcResolution_w, calcResolution_h);
-      var data = imageData.data;
-      calcCanvas.setAttribute('width', calcResolution_h);
-      calcCanvas.setAttribute('height', calcResolution_w);
+      // Normalize the camera pixels before applying the existing fake-image row layout.
+      var _this11$__drawCameraC = _this11.__drawCameraCrop(shuffleCanvas, video, [sx, sy, sWidth, sHeight], calcResolution_w, calcResolution_h, frame === null || frame === void 0 ? void 0 : frame.rotation),
+        data = _this11$__drawCameraC.data,
+        width = _this11$__drawCameraC.width,
+        height = _this11$__drawCameraC.height;
+      calcCanvas.setAttribute('width', height);
+      calcCanvas.setAttribute('height', width);
       var calcContext = calcCanvas.getContext('2d');
-      var newImageData = calcContext.getImageData(0, 0, calcResolution_h, calcResolution_w);
-      var newData = newImageData.data;
-      for (var i = 0; i < newData.length; i += 4) {
-        newData[i] = data[i]; // R
-        newData[i + 1] = data[i + 1]; // G
-        newData[i + 2] = data[i + 2]; // B
-        newData[i + 3] = data[i + 3]; // A
-      }
-
+      var newImageData = calcContext.getImageData(0, 0, height, width);
+      newImageData.data.set(data);
       calcContext.putImageData(newImageData, 0, 0);
-      var imgData = newData;
+      var imgData = newImageData.data;
       var imgDataUrl = calcCanvas.toDataURL('image/png');
       if (isAlienBack) {
-        yield _this13.__rotate(imgData, imgDataUrl, 270), _readOnlyError("imgData");
+        var _yield$_this11$__rota = yield _this11.__rotate(imgData, imgDataUrl, 270);
+        var _yield$_this11$__rota2 = _slicedToArray(_yield$_this11$__rota, 2);
+        imgData = _yield$_this11$__rota2[0];
+        imgDataUrl = _yield$_this11$__rota2[1];
       }
-      if (_this13.__isRotated90or270) {
-        return yield _this13.__rotate(imgData, imgDataUrl, _this13.__getRotationDegree());
-      } else {
-        return [imgData, imgDataUrl];
-      }
+      if (camera && camera.getFrame() !== frame) return [null, null, null];
+      if (!camera && _this11.__isRotated90or270) return yield _this11.__rotate(imgData, imgDataUrl, _this11.__getRotationDegree());
+      return [imgData, imgDataUrl];
     })();
   }
   __rotate(imgData, imgDataUrl, degree) {
@@ -1746,7 +1792,7 @@ class UseBOCR {
   }
   __isCardboxDetected(address) {
     var _arguments3 = arguments,
-      _this14 = this;
+      _this12 = this;
     return _asyncToGenerator(function* () {
       var boxType = _arguments3.length > 1 && _arguments3[1] !== undefined ? _arguments3[1] : 0;
       var retryImg = _arguments3.length > 2 && _arguments3[2] !== undefined ? _arguments3[2] : null;
@@ -1756,21 +1802,26 @@ class UseBOCR {
       try {
         var imgData;
         var imgDataUrl = null;
-        var [buffer] = _this14.__getBuffer();
+        var _this12$__getBuffer = _this12.__getBuffer(),
+          _this12$__getBuffer2 = _slicedToArray(_this12$__getBuffer, 1),
+          buffer = _this12$__getBuffer2[0];
         if (retryImg !== null) {
           imgData = retryImg;
         } else {
-          [imgData, imgDataUrl] = yield _this14.__cropImageFromVideo();
+          var _yield$_this12$__crop = yield _this12.__cropImageFromVideo();
+          var _yield$_this12$__crop2 = _slicedToArray(_yield$_this12$__crop, 2);
+          imgData = _yield$_this12$__crop2[0];
+          imgDataUrl = _yield$_this12$__crop2[1];
         }
         if (!!!imgData) {
           return [false, null];
         }
-        _this14.__OCREngine.HEAP8.set(imgData.data, buffer);
+        _this12.__OCREngine.HEAP8.set(imgData.data, buffer);
         var kor = false,
           alien = false,
           passport = false,
           barcode = false;
-        switch (_this14.__ocrType) {
+        switch (_this12.__ocrType) {
           case 'idcard':
           case 'driver':
           case 'idcard-ssa':
@@ -1801,11 +1852,11 @@ class UseBOCR {
         }
         var result = null;
         if (kor || passport || alien) {
-          result = _this14.__OCREngine.detect_idcard_opt(buffer, _this14.__resolutionWidth, _this14.__resolutionHeight, address, kor, alien, passport);
+          result = _this12.__OCREngine.detect_idcard_opt(buffer, _this12.__resolutionWidth, _this12.__resolutionHeight, address, kor, alien, passport);
         } else if (barcode) {
-          result = _this14.__OCREngine.detect_barcode(buffer, _this14.__resolutionWidth, _this14.__resolutionHeight, address);
+          result = _this12.__OCREngine.detect_barcode(buffer, _this12.__resolutionWidth, _this12.__resolutionHeight, address);
         } else {
-          result = _this14.__OCREngine.detect_idcard(buffer, _this14.__resolutionWidth, _this14.__resolutionHeight, address, boxType);
+          result = _this12.__OCREngine.detect_idcard(buffer, _this12.__resolutionWidth, _this12.__resolutionHeight, address, boxType);
         }
 
         // console.log('isCardboxDetected result -=-----', result)
@@ -1824,8 +1875,8 @@ class UseBOCR {
       }
     })();
   }
-  __startRecognition(address, ocrType, ssaMode, isSetIgnoreComplete, imgData, imgDataUrl) {
-    var _this15 = this;
+  __startRecognition(address, ocrType, ssaMode, isSetIgnoreComplete, imgData, imgDataUrl, scan) {
+    var _this13 = this;
     return _asyncToGenerator(function* () {
       try {
         if (address === null) {
@@ -1835,74 +1886,74 @@ class UseBOCR {
         }
         var rawData = null;
         var ocrResult = null;
-        if (!_this15.__ocrTypeList.includes(ocrType)) throw new OCRError('Unsupported OCR type', 'WA003');
+        if (!_this13.__ocrTypeList.includes(ocrType)) throw new OCRError('Unsupported OCR type', 'WA003');
         var recognition = /*#__PURE__*/function () {
-          var _ref9 = _asyncToGenerator(function* (isSetIgnoreComplete) {
+          var _ref16 = _asyncToGenerator(function* (isSetIgnoreComplete) {
             var _ocrResult, _ocrResult$ocr_result, _ocrResult2, _ocrResult2$ocr_resul;
             if (isSetIgnoreComplete) {
-              yield _this15.__isCardboxDetected(address, 0, imgData);
+              yield _this13.__isCardboxDetected(address, 0, imgData);
+              if (scan !== null && scan !== void 0 && scan.stopped) return false;
             }
             switch (ocrType) {
               case 'idcard':
               case 'driver':
               case 'idcard-ssa':
               case 'driver-ssa':
-                rawData = _this15.__OCREngine.scanIDCard(address, 0);
+                rawData = _this13.__OCREngine.scanIDCard(address, 0);
                 break;
               case 'passport':
               case 'foreign-passport':
               case 'passport-ssa':
               case 'foreign-passport-ssa':
-                rawData = _this15.__OCREngine.scanPassport(address, 0);
+                rawData = _this13.__OCREngine.scanPassport(address, 0);
                 break;
               case 'alien':
               case 'alien-ssa':
-                rawData = _this15.__OCREngine.scanAlien(address, 0);
+                rawData = _this13.__OCREngine.scanAlien(address, 0);
                 break;
               case 'alien-back':
-                rawData = _this15.__OCREngine.scanAlienBack(address, 0);
+                rawData = _this13.__OCREngine.scanAlienBack(address, 0);
                 break;
               case 'credit':
-                rawData = _this15.__OCREngine.scanCredit(address, 0);
+                rawData = _this13.__OCREngine.scanCredit(address, 0);
                 break;
               case 'veteran':
               case 'veteran-ssa':
-                rawData = _this15.__OCREngine.scanVeterans(address, 0);
+                rawData = _this13.__OCREngine.scanVeterans(address, 0);
                 break;
               case 'barcode':
-                rawData = _this15.__OCREngine.scanBarcode(address, 0);
+                rawData = _this13.__OCREngine.scanBarcode(address, 0);
                 break;
               default:
                 throw new OCRError('Scanner does not exists', 'WA002');
             }
 
             // TODO: 신용카드는 아직 key:value 형태로 변환 안되어 있음
-            if (_this15.isCreditCard()) {
+            if (_this13.isCreditCard()) {
               if (rawData === null || rawData === '' || rawData === 'false' || rawData[0] === 'false') {
                 return false;
               } else {
-                var {
-                  originImage
-                } = yield _this15.__getResultImages(ocrType, address);
+                var _yield$_this13$__getR = yield _this13.__getResultImages(ocrType, address),
+                  originImage = _yield$_this13$__getR.originImage;
                 ocrResult = {
                   ocr_result: rawData,
                   ocr_origin_image: originImage
                 };
                 return true;
               }
-            } else if (_this15.isBarcode()) {
+            } else if (_this13.isBarcode()) {
               if (rawData !== 'complete:false') {
-                rawData = _this15.__stringToJson(rawData);
+                rawData = _this13.__stringToJson(rawData);
                 ocrResult = {
                   ocr_result: rawData
                 };
               }
             } else {
               if (rawData !== 'complete:false') {
-                rawData = _this15.__stringToJson(rawData);
+                rawData = _this13.__stringToJson(rawData);
 
                 // Pii encrypt 일때만 포멧이 다름
-                if (_this15.isEncryptMode() && _this15.__options.useEncryptMode) {
+                if (_this13.isEncryptMode() && _this13.__options.useEncryptMode) {
                   ocrResult = {
                     ocr_result: rawData,
                     ocr_origin_image: rawData.ocr_origin_image,
@@ -1917,16 +1968,16 @@ class UseBOCR {
                   delete ocrResultTmp.ocr_result;
                   ocrResult = {
                     ocr_result: ocrResultTmp,
-                    ocr_origin_image: _this15.__ocrImageGuard(ocrResultTmp.ocr_origin_image),
-                    ocr_masking_image: _this15.__ocrImageGuard(ocrResultTmp.ocr_masking_image),
-                    ocr_face_image: _this15.__ocrImageGuard(ocrResultTmp.ocr_face_image)
+                    ocr_origin_image: _this13.__ocrImageGuard(ocrResultTmp.ocr_origin_image),
+                    ocr_masking_image: _this13.__ocrImageGuard(ocrResultTmp.ocr_masking_image),
+                    ocr_face_image: _this13.__ocrImageGuard(ocrResultTmp.ocr_face_image)
                   };
                   delete ocrResult.ocr_result.ocr_origin_image;
                   delete ocrResult.ocr_result.ocr_masking_image;
                   delete ocrResult.ocr_result.ocr_face_image;
 
                   // valueEncryptMode 일때 포멧 맞춰주기
-                  if (_this15.isEncryptMode() && _this15.__options.useEncryptValueMode) {
+                  if (_this13.isEncryptMode() && _this13.__options.useEncryptValueMode) {
                     var encryptedOcrResult = _objectSpread({}, ocrResult.ocr_result.encrypted);
                     var encrypted = {
                       ocr_result: encryptedOcrResult,
@@ -1939,14 +1990,14 @@ class UseBOCR {
                     delete encrypted.ocr_result.ocr_face_image;
                     ocrResult.encrypted = encrypted;
                     delete ocrResult.ocr_result.encrypted;
-                  } else if (_this15.isEncryptMode() && _this15.__options.useEncryptOverallMode) {
+                  } else if (_this13.isEncryptMode() && _this13.__options.useEncryptOverallMode) {
                     ocrResult.encrypted_overall = ocrResult.ocr_result.encrypted_overall;
                     delete ocrResult.ocr_result.encrypted_overall;
                   }
                 }
 
                 // overall 인 경우만 timestamp 처리 /
-                if (_this15.isEncryptMode() && _this15.__options.useEncryptOverallMode) {
+                if (_this13.isEncryptMode() && _this13.__options.useEncryptOverallMode) {
                   ocrResult.timestamp = ocrResult.ocr_result.timestamp;
                   delete ocrResult.ocr_result.timestamp;
                 } else {
@@ -1958,37 +2009,38 @@ class UseBOCR {
               return true;
             } else {
               if (!isSetIgnoreComplete) return false;
-              if (_this15.__manualOCRRetryCount < _this15.__manualOCRMaxRetryCount) {
+              if (_this13.__manualOCRRetryCount < _this13.__manualOCRMaxRetryCount && _this13.__detectedCardQueue.length > 0) {
                 // detectedCardQueue에서 한장을 꺼내서 갱신한다.
                 // 저장되어있는 이미지의 숫자가 retry 보다 작은경우 대비하여 %를 사용함
-                var queueIdx = _this15.__manualOCRRetryCount % _this15.__detectedCardQueue.length;
-                imgData = _this15.__detectedCardQueue[queueIdx];
-                _this15.__manualOCRRetryCount++;
+                var queueIdx = _this13.__manualOCRRetryCount % _this13.__detectedCardQueue.length;
+                imgData = _this13.__detectedCardQueue[queueIdx];
+                _this13.__manualOCRRetryCount++;
                 return yield recognition(isSetIgnoreComplete);
               } else {
                 // 사진 한장으로 OCR 실패 (popup 내리고 setIgnoreComplete(false) 처리?
-                _this15.__manualOCRRetryCount = 0;
-                _this15.setIgnoreComplete(false);
-                _this15.__blurCaptureButton(); // 팝업이 내려갈때 처리되지만 미리 처리
-                yield _this15.__changeStage(_this15.IN_PROGRESS.MANUAL_CAPTURE_FAILED, false, imgDataUrl);
-                _this15.__setStyle(detector.getOCRElements().video, {
+                _this13.__manualOCRRetryCount = 0;
+                _this13.setIgnoreComplete(false);
+                _this13.__blurCaptureButton(); // 팝업이 내려갈때 처리되지만 미리 처리
+                yield _this13.__changeStage(_this13.IN_PROGRESS.MANUAL_CAPTURE_FAILED, false, imgDataUrl);
+                if (scan !== null && scan !== void 0 && scan.stopped) return false;
+                _this13.__setStyle(detector.getOCRElements().video, {
                   display: ''
                 });
                 return false;
               }
             }
           });
-          return function recognition(_x14) {
-            return _ref9.apply(this, arguments);
+          return function recognition(_x12) {
+            return _ref16.apply(this, arguments);
           };
         }();
         // end of function recognition()
 
-        if (yield recognition(isSetIgnoreComplete)) {
+        if ((yield recognition(isSetIgnoreComplete)) && !(scan !== null && scan !== void 0 && scan.stopped)) {
           if (ssaMode) {
-            yield _this15.__changeStage(_this15.IN_PROGRESS.OCR_RECOGNIZED_WITH_SSA, false, ocrResult.ocr_masking_image);
+            yield _this13.__changeStage(_this13.IN_PROGRESS.OCR_RECOGNIZED_WITH_SSA, false, ocrResult.ocr_masking_image);
           } else {
-            yield _this15.__changeStage(_this15.IN_PROGRESS.OCR_RECOGNIZED);
+            yield _this13.__changeStage(_this13.IN_PROGRESS.OCR_RECOGNIZED);
           }
           return ocrResult;
         } else {
@@ -2004,41 +2056,41 @@ class UseBOCR {
     })();
   }
   __getResultImages(ocrType, address) {
-    var _this16 = this;
+    var _this14 = this;
     return _asyncToGenerator(function* () {
       var originImageMode;
-      if (_this16.isCreditCard()) {
-        originImageMode = _this16.OCR_IMG_MODE.CROPPING;
-      } else if (_this16.__options.useImageCropping) {
-        originImageMode = _this16.OCR_IMG_MODE.CROPPING;
-      } else if (_this16.__options.useImageWarping) {
-        originImageMode = _this16.OCR_IMG_MODE.WARPING;
+      if (_this14.isCreditCard()) {
+        originImageMode = _this14.OCR_IMG_MODE.CROPPING;
+      } else if (_this14.__options.useImageCropping) {
+        originImageMode = _this14.OCR_IMG_MODE.CROPPING;
+      } else if (_this14.__options.useImageWarping) {
+        originImageMode = _this14.OCR_IMG_MODE.WARPING;
       } else {
-        originImageMode = _this16.OCR_IMG_MODE.NONE;
+        originImageMode = _this14.OCR_IMG_MODE.NONE;
       }
       var originImage;
-      if (!_this16.isCreditCard() && _this16.isEncryptMode()) {
-        originImage = _this16.__getPiiEncryptImageBase64(address, _this16.OCR_IMG_MASK_MODE.FALSE, originImageMode);
+      if (!_this14.isCreditCard() && _this14.isEncryptMode()) {
+        originImage = _this14.__getPiiEncryptImageBase64(address, _this14.OCR_IMG_MASK_MODE.FALSE, originImageMode);
         void 0;
       } else {
-        originImage = yield _this16.__getImageBase64(address, _this16.OCR_IMG_MASK_MODE.FALSE, originImageMode);
+        originImage = yield _this14.__getImageBase64(address, _this14.OCR_IMG_MASK_MODE.FALSE, originImageMode);
       }
       var maskImageMode;
       var maskImage = null;
       var faceImage = null;
-      if (!_this16.isCreditCard()) {
-        if (_this16.__options.useImageCropping) {
-          maskImageMode = _this16.OCR_IMG_MODE.CROPPING;
+      if (!_this14.isCreditCard()) {
+        if (_this14.__options.useImageCropping) {
+          maskImageMode = _this14.OCR_IMG_MODE.CROPPING;
         } else {
-          maskImageMode = _this16.OCR_IMG_MODE.WARPING;
+          maskImageMode = _this14.OCR_IMG_MODE.WARPING;
         }
-        if (_this16.isEncryptMode()) {
-          maskImage = _this16.__getPiiEncryptImageBase64(address, _this16.OCR_IMG_MASK_MODE.TRUE, maskImageMode);
-          faceImage = _this16.__options.useFaceImage ? _this16.__getPiiEncryptImageBase64(address, null, originImageMode, 'face') : null;
+        if (_this14.isEncryptMode()) {
+          maskImage = _this14.__getPiiEncryptImageBase64(address, _this14.OCR_IMG_MASK_MODE.TRUE, maskImageMode);
+          faceImage = _this14.__options.useFaceImage ? _this14.__getPiiEncryptImageBase64(address, null, originImageMode, 'face') : null;
         } else {
-          maskImage = yield _this16.__getImageBase64(address, _this16.OCR_IMG_MASK_MODE.TRUE, maskImageMode);
+          maskImage = yield _this14.__getImageBase64(address, _this14.OCR_IMG_MASK_MODE.TRUE, maskImageMode);
           maskImage = maskImage === 'data:' ? null : maskImage;
-          faceImage = _this16.__options.useFaceImage ? yield _this16.__getImageBase64(address, null, originImageMode, 'face') : null;
+          faceImage = _this14.__options.useFaceImage ? yield _this14.__getImageBase64(address, null, originImageMode, 'face') : null;
         }
       }
       return {
@@ -2048,9 +2100,11 @@ class UseBOCR {
       };
     })();
   }
-  __startTruth(ocrType, address) {
+  __startTruth(ocrType, address, scan) {
     return new Promise((resolve, reject) => {
-      var [, resultBuffer] = this.__getBuffer();
+      var _this$__getBuffer = this.__getBuffer(),
+        _this$__getBuffer2 = _slicedToArray(_this$__getBuffer, 2),
+        resultBuffer = _this$__getBuffer2[1];
       if (ocrType.indexOf('-ssa') === -1) {
         // TODO: worker를 사용하여 메인(UI 랜더링) 스레드가 멈추지 않도록 처리 필요 (현재 loading UI 띄우면 애니메이션 멈춤)
         // TODO: setTimeout 으로 나누더라도 효과 없음 setTimeout 지우고, worker로 변경 필요
@@ -2058,6 +2112,10 @@ class UseBOCR {
         return;
       }
       setTimeout(() => {
+        if (scan !== null && scan !== void 0 && scan.stopped) {
+          resolve();
+          return;
+        }
         try {
           var ssaResult = this.__OCREngine.scanTruth(address, resultBuffer);
           resolve(ssaResult);
@@ -2103,7 +2161,9 @@ class UseBOCR {
     } else if (address === -1) {
       return 'checkValidation Fail';
     }
-    var [,, maskInfoResultBuf] = this.__getBuffer();
+    var _this$__getBuffer3 = this.__getBuffer(),
+      _this$__getBuffer4 = _slicedToArray(_this$__getBuffer3, 3),
+      maskInfoResultBuf = _this$__getBuffer4[2];
     var result = null;
     result = this.__OCREngine.getMaskRect(address, maskInfoResultBuf);
     if (result == null || result === '') {
@@ -2114,46 +2174,121 @@ class UseBOCR {
 
     return result === null ? null : this.__csvToObject(result);
   }
-  __startTruthRetry(ocrType, address, imgData) {
-    var _this17 = this;
+  __startTruthRetry(ocrType, address, imgData, scan) {
+    var _this15 = this;
     return _asyncToGenerator(function* () {
-      yield _this17.__isCardboxDetected(address, 0, imgData);
+      yield _this15.__isCardboxDetected(address, 0, imgData);
+      if (scan !== null && scan !== void 0 && scan.stopped) return;
       // await this.__startRecognition(address, ocrType, true);      // for 성능을 위해 진행 X
-      return yield _this17.__startTruth(ocrType, address);
+      return yield _this15.__startTruth(ocrType, address, scan);
     })();
   }
   __setCameraPermissionTimeoutTimer() {
-    var _this18 = this;
+    var _this16 = this;
     this.__clearCameraPermissionTimeoutTimer();
-    this.__cameraPermissionTimeoutTimer = setTimeout( /*#__PURE__*/_asyncToGenerator(function* () {
+    this.__cameraPermissionTimeoutTimer = setTimeout(/*#__PURE__*/_asyncToGenerator(function* () {
       // 1초 delay 후 실행
-      yield _this18.__proceedCameraPermission();
+      yield _this16.__proceedCameraPermission();
     }), this.__options.cameraResourceRequestRetryInterval);
   }
+  __watchDuoCamera(video) {
+    var _this17 = this;
+    var stream = this.__stream;
+    var track = stream === null || stream === void 0 ? void 0 : stream.getVideoTracks()[0];
+    if (!isDuoRearCamera(window, track) || this.__getRotationDegree() !== 0) return false;
+    var scan = this.__cameraScan;
+    var fail = (code, error, message) => {
+      if (this.__duoCamera !== camera) return;
+      var onFailure = this.__onFailure;
+      var report = Promise.resolve().then(() => {
+        if (onFailure && this.__onFailure === onFailure) {
+          return this.__onFailureProcess(code, error, message);
+        }
+      }).catch(failure => void 0);
+      if (scan) scan.failure = report;
+      this.__closeCamera();
+    };
+    var camera = observeDuoCamera({
+      video,
+      stream,
+      track,
+      container: this.__ocr,
+      captureButton: this.__captureButton,
+      applyLayout: function () {
+        var _applyLayout = _asyncToGenerator(function* (_ref18) {
+          var rotation = _ref18.rotation,
+            width = _ref18.width,
+            height = _ref18.height;
+          if (_this17.__duoCamera !== camera) return;
+          var isFirstLayout = !_this17.__camSetComplete;
+          var rotated = rotation !== 0;
+          if (_this17.__isRotated90or270 !== rotated || _this17.__videoWidth !== width || _this17.__videoHeight !== height) {
+            _this17.__detectedCardQueue = [];
+          }
+          _this17.__videoWidth = width;
+          _this17.__videoHeight = height;
+          _this17.__videoOrientation = width < height ? 'portrait' : 'landscape';
+          _this17.__isRotated90or270 = rotated;
+          _this17.__camSetComplete = true;
+          _this17.checkUIOrientation();
+          _this17.__setStyle(video, {
+            width: '100%',
+            height: 'auto'
+          });
+          _this17.__applyVideoTransform(video, rotation);
+          if (_this17.__options.showCanvasPreview) {
+            _this17.__setStyle(_this17.__canvas, {
+              display: rotated ? 'none' : ''
+            });
+            _this17.__setStyle(_this17.__rotationCanvas, {
+              display: rotated ? '' : 'none'
+            });
+          }
+          var ready = isFirstLayout ? _this17.__changeStage(_this17.IN_PROGRESS.READY) : null;
+          yield Promise.all([ready, _this17.__adjustStyle()]);
+        });
+        function applyLayout(_x13) {
+          return _applyLayout.apply(this, arguments);
+        }
+        return applyLayout;
+      }(),
+      onEnded: () => fail('E403', new Error('Camera stream is unavailable'), 'Camera stream is unavailable'),
+      onError: error => fail('E999', error, 'Unknown Camera Error Occured')
+    });
+    this.__duoCamera = camera;
+    video.muted = true;
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') fail('E999', error, 'Unknown Camera Error Occured');
+    });
+    return true;
+  }
   __proceedCameraPermission() {
-    var _this19 = this;
+    var _this18 = this;
     return _asyncToGenerator(function* () {
       try {
-        _this19.__clearCameraPermissionTimeoutTimer();
+        _this18.__clearCameraPermissionTimeoutTimer();
 
         // useRequestCameraBeforeModuleLoad 기능 사용 시 카메라 요청에서 stage 변경
-        if (_this19.__options.useRequestCameraBeforeModuleLoad) {
-          yield _this19.__changeStage(_this19.IN_PROGRESS.NOT_READY);
+        if (_this18.__options.useRequestCameraBeforeModuleLoad) {
+          yield _this18.__changeStage(_this18.IN_PROGRESS.NOT_READY);
         }
-        var isPassport = _this19.__ocrType.includes('passport');
-        yield _this19.__setupVideo(isPassport);
-        var {
-          video
-        } = detector.getOCRElements();
+        var isPassport = _this18.__ocrType.includes('passport');
+        yield _this18.__setupVideo(isPassport);
+        var _detector$getOCREleme5 = detector.getOCRElements(),
+          video = _detector$getOCREleme5.video;
         if (video) {
           // const [track] = this.__stream.getVideoTracks();
           // const capability = track.getCapabilities();
           // console.debug('CardScan__initialize capability', capability);
           if ('srcObject' in video) {
-            video.srcObject = _this19.__stream;
+            video.srcObject = _this18.__stream;
           } else {
             // Avoid using this in new browsers, as it is going away.
-            video.src = window.URL.createObjectURL(_this19.__stream);
+            video.src = window.URL.createObjectURL(_this18.__stream);
+          }
+          if (_this18.__watchDuoCamera(video)) {
+            _this18.exitFullscreen(video);
+            return;
           }
           video.addEventListener('loadedmetadata', () => {
             // console.debug('proceedCameraPermission - onloadedmetadata');
@@ -2163,18 +2298,18 @@ class UseBOCR {
             void 0;
 
             // video element style 설정
-            _this19.__videoOrientation = video.videoWidth / video.videoHeight < 1 ? 'portrait' : 'landscape';
+            _this18.__videoOrientation = video.videoWidth / video.videoHeight < 1 ? 'portrait' : 'landscape';
             void 0;
             void 0;
             void 0;
-            _this19.__camSetComplete = true;
-            yield _this19.__changeStage(_this19.IN_PROGRESS.READY);
-            yield _this19.__adjustStyle();
+            _this18.__camSetComplete = true;
+            yield _this18.__changeStage(_this18.IN_PROGRESS.READY);
+            yield _this18.__adjustStyle();
           }));
-          _this19.exitFullscreen(video);
+          _this18.exitFullscreen(video);
         } else {
-          yield _this19.__changeStage(_this19.IN_PROGRESS.NOT_READY);
-          _this19.__closeCamera();
+          yield _this18.__changeStage(_this18.IN_PROGRESS.NOT_READY);
+          _this18.__closeCamera();
         }
       } catch (e) {
         void 0;
@@ -2182,22 +2317,22 @@ class UseBOCR {
           var errorMessage = 'Camera Access Permission is not allowed';
           void 0;
           void 0;
-          _this19.__onFailureProcess('E403', e, errorMessage);
+          _this18.__onFailureProcess('E403', e, errorMessage);
         } else if (e.name === 'NotReadableError') {
           // 다른곳에서 카메라 자원을 사용중
-          yield _this19.__changeStage(_this19.IN_PROGRESS.NOT_READY);
-          _this19.stopStream();
-          if (_this19.__options.cameraResourceRequestRetryLimit < 0) {
+          yield _this18.__changeStage(_this18.IN_PROGRESS.NOT_READY);
+          _this18.stopStream();
+          if (_this18.__options.cameraResourceRequestRetryLimit < 0) {
             // 카메라 리소스 재요청 횟수제한 없음
-            _this19.__cameraResourceRetryCount += 1;
-            _this19.__setCameraPermissionTimeoutTimer(); // 재귀 호출
+            _this18.__cameraResourceRetryCount += 1;
+            _this18.__setCameraPermissionTimeoutTimer(); // 재귀 호출
           } else {
-            if (_this19.__options.cameraResourceRequestRetryLimit > _this19.__cameraResourceRetryCount) {
-              _this19.__cameraResourceRetryCount += 1;
-              _this19.__setCameraPermissionTimeoutTimer(); // 재귀 호출
+            if (_this18.__options.cameraResourceRequestRetryLimit > _this18.__cameraResourceRetryCount) {
+              _this18.__cameraResourceRetryCount += 1;
+              _this18.__setCameraPermissionTimeoutTimer(); // 재귀 호출
             } else {
               var _errorMessage = 'Camera permissions were granted, but Failed to acquire Camera resources.';
-              _this19.__onFailureProcess('E403', e, _errorMessage);
+              _this18.__onFailureProcess('E403', e, _errorMessage);
             }
           }
         } else if (e.name === 'NotFoundError') {
@@ -2205,23 +2340,23 @@ class UseBOCR {
           var _errorMessage2 = 'Camera Not Found';
           void 0;
           void 0;
-          _this19.__onFailureProcess('E404', e, _errorMessage2);
+          _this18.__onFailureProcess('E404', e, _errorMessage2);
         } else if (e.name === 'OverconstrainedError') {
           var _errorMessage3 = "Camera resolution over: ".concat(e.constraint);
           void 0;
           void 0;
-          _this19.__onFailureProcess('E400', e, _errorMessage3);
+          _this18.__onFailureProcess('E400', e, _errorMessage3);
         } else if (e.name === 'UnsupportedError') {
           // navigator.mediaDevices WebAPI가 없음
           var _errorMessage4 = e.message;
           void 0;
           void 0;
-          _this19.__onFailureProcess('E400', e, _errorMessage4);
+          _this18.__onFailureProcess('E400', e, _errorMessage4);
         } else {
           var _errorMessage5 = 'Unknown Error Occured';
           void 0;
           void 0;
-          _this19.__onFailureProcess('E999', e, _errorMessage5);
+          _this18.__onFailureProcess('E999', e, _errorMessage5);
         }
       }
     })();
@@ -2253,90 +2388,86 @@ class UseBOCR {
   }
   __changeStage(val) {
     var _arguments4 = arguments,
-      _this20 = this;
+      _this19 = this;
     return _asyncToGenerator(function* () {
       var forceUpdate = _arguments4.length > 1 && _arguments4[1] !== undefined ? _arguments4[1] : false;
       var recognizedImage = _arguments4.length > 2 && _arguments4[2] !== undefined ? _arguments4[2] : null;
-      if (_this20.__previousInProgressStep === val && forceUpdate === false) {
+      if (_this19.__previousInProgressStep === val && forceUpdate === false) {
         return;
       }
-      _this20.__changeOCRStatus(val);
-      _this20.__previousInProgressStep = val;
-      _this20.__inProgressStep = val;
-      var {
-        guideBox,
-        maskBoxWrap,
-        captureButton
-      } = detector.getOCRElements();
+      _this19.__changeOCRStatus(val);
+      _this19.__previousInProgressStep = val;
+      _this19.__inProgressStep = val;
+      var _detector$getOCREleme6 = detector.getOCRElements(),
+        guideBox = _detector$getOCREleme6.guideBox,
+        maskBoxWrap = _detector$getOCREleme6.maskBoxWrap,
+        captureButton = _detector$getOCREleme6.captureButton;
       var style = {
-        borderWidth: _this20.__options.frameBorderStyle.width + 'px',
-        borderStyle: _this20.__options.frameBorderStyle.style,
-        borderRadius: _this20.__options.frameBorderStyle.radius + 'px',
-        borderColor: _this20.__options.frameBorderStyle[val]
+        borderWidth: _this19.__options.frameBorderStyle.width + 'px',
+        borderStyle: _this19.__options.frameBorderStyle.style,
+        borderRadius: _this19.__options.frameBorderStyle.radius + 'px',
+        borderColor: _this19.__options.frameBorderStyle[val]
       };
       if (guideBox) {
-        _this20.__setStyle(guideBox, style);
+        _this19.__setStyle(guideBox, style);
       }
-      if (_this20.__options.useMaskFrameColorChange) {
-        if (!!_this20.__options.showClipFrame) {
+      if (_this19.__options.useMaskFrameColorChange) {
+        if (!!_this19.__options.showClipFrame) {
           void 0;
         } else {
           var _maskBoxWrap$querySel;
-          maskBoxWrap === null || maskBoxWrap === void 0 ? void 0 : (_maskBoxWrap$querySel = maskBoxWrap.querySelector('#maskBoxOuter')) === null || _maskBoxWrap$querySel === void 0 ? void 0 : _maskBoxWrap$querySel.setAttribute('fill', _this20.__options.maskFrameStyle[val]);
+          maskBoxWrap === null || maskBoxWrap === void 0 ? void 0 : (_maskBoxWrap$querySel = maskBoxWrap.querySelector('#maskBoxOuter')) === null || _maskBoxWrap$querySel === void 0 ? void 0 : _maskBoxWrap$querySel.setAttribute('fill', _this19.__options.maskFrameStyle[val]);
         }
       }
-      if (_this20.__options.useCaptureUI) {
+      if (_this19.__options.useCaptureUI) {
         var _captureButton$queryS, _captureButton$queryS2;
-        captureButton === null || captureButton === void 0 ? void 0 : (_captureButton$queryS = captureButton.querySelector('#captureButton')) === null || _captureButton$queryS === void 0 ? void 0 : _captureButton$queryS.setAttribute('fill', _this20.__options.captureButtonStyle['base_color']);
-        captureButton === null || captureButton === void 0 ? void 0 : (_captureButton$queryS2 = captureButton.querySelector('#captureButton')) === null || _captureButton$queryS2 === void 0 ? void 0 : _captureButton$queryS2.setAttribute('stroke', _this20.__options.captureButtonStyle['stroke_color']);
+        captureButton === null || captureButton === void 0 ? void 0 : (_captureButton$queryS = captureButton.querySelector('#captureButton')) === null || _captureButton$queryS === void 0 ? void 0 : _captureButton$queryS.setAttribute('fill', _this19.__options.captureButtonStyle['base_color']);
+        captureButton === null || captureButton === void 0 ? void 0 : (_captureButton$queryS2 = captureButton.querySelector('#captureButton')) === null || _captureButton$queryS2 === void 0 ? void 0 : _captureButton$queryS2.setAttribute('stroke', _this19.__options.captureButtonStyle['stroke_color']);
       }
-      var ocrMode = _this20.__isSwitchToServerMode ? 'server' : 'wasm';
-      if (_this20.__onInProgressChange) {
-        if (_this20.__options.useTopUI || _this20.__options.useTopUITextMsg) {
-          _this20.__onInProgressChange.call(_this20, ocrMode, _this20.__ocrType, _this20.__inProgressStep, _this20.__topUI, 'top', _this20.__options.useTopUITextMsg, _this20.__options.useCaptureUI, _this20.__options.usePreviewUI, recognizedImage);
+      var ocrMode = _this19.__isSwitchToServerMode ? 'server' : 'wasm';
+      if (_this19.__onInProgressChange) {
+        if (_this19.__options.useTopUI || _this19.__options.useTopUITextMsg) {
+          _this19.__onInProgressChange.call(_this19, ocrMode, _this19.__ocrType, _this19.__inProgressStep, _this19.__topUI, 'top', _this19.__options.useTopUITextMsg, _this19.__options.useCaptureUI, _this19.__options.usePreviewUI, recognizedImage);
         }
-        if (_this20.__options.useMiddleUI || _this20.__options.useMiddleUITextMsg) {
-          _this20.__onInProgressChange.call(_this20, ocrMode, _this20.__ocrType, _this20.__inProgressStep, _this20.__middleUI, 'middle', _this20.__options.useMiddleUITextMsg, _this20.__options.useCaptureUI, _this20.__options.usePreviewUI, recognizedImage);
+        if (_this19.__options.useMiddleUI || _this19.__options.useMiddleUITextMsg) {
+          _this19.__onInProgressChange.call(_this19, ocrMode, _this19.__ocrType, _this19.__inProgressStep, _this19.__middleUI, 'middle', _this19.__options.useMiddleUITextMsg, _this19.__options.useCaptureUI, _this19.__options.usePreviewUI, recognizedImage);
         }
-        if (_this20.__options.useBottomUI || _this20.__options.useBottomUITextMsg) {
-          _this20.__onInProgressChange.call(_this20, ocrMode, _this20.__ocrType, _this20.__inProgressStep, _this20.__bottomUI, 'bottom', _this20.__options.useBottomUITextMsg, _this20.__options.useCaptureUI, _this20.__options.usePreviewUI, recognizedImage);
+        if (_this19.__options.useBottomUI || _this19.__options.useBottomUITextMsg) {
+          _this19.__onInProgressChange.call(_this19, ocrMode, _this19.__ocrType, _this19.__inProgressStep, _this19.__bottomUI, 'bottom', _this19.__options.useBottomUITextMsg, _this19.__options.useCaptureUI, _this19.__options.usePreviewUI, recognizedImage);
         }
       }
-      if (val === _this20.IN_PROGRESS.MANUAL_CAPTURE_SUCCESS || val === _this20.IN_PROGRESS.MANUAL_CAPTURE_FAILED) {
-        if (_this20.__options.usePreviewUI) {
-          _this20.__updatePreviewUI(recognizedImage);
+      if (val === _this19.IN_PROGRESS.MANUAL_CAPTURE_SUCCESS || val === _this19.IN_PROGRESS.MANUAL_CAPTURE_FAILED) {
+        if (_this19.__options.usePreviewUI) {
+          _this19.__updatePreviewUI(recognizedImage);
 
           // FAIL인 경우 5초후 자동을 창닫음
-          if (val === _this20.IN_PROGRESS.MANUAL_CAPTURE_FAILED) {
-            setTimeout(_this20.__hidePreviewUI, 3000, _this20);
+          if (val === _this19.IN_PROGRESS.MANUAL_CAPTURE_FAILED) {
+            setTimeout(_this19.__hidePreviewUI, 3000, _this19);
           }
         }
       }
-      if (val === _this20.IN_PROGRESS.OCR_RECOGNIZED_WITH_SSA) {
-        var {
-          video
-        } = detector.getOCRElements();
-        _this20.__setStyle(video, {
+      if (val === _this19.IN_PROGRESS.OCR_RECOGNIZED_WITH_SSA) {
+        var _detector$getOCREleme7 = detector.getOCRElements(),
+          video = _detector$getOCREleme7.video;
+        _this19.__setStyle(video, {
           display: 'none'
         });
-        if (_this20.__options.usePreviewUI) {
-          _this20.__updatePreviewUI(recognizedImage);
+        if (_this19.__options.usePreviewUI) {
+          _this19.__updatePreviewUI(recognizedImage);
         }
       }
-      if (val === _this20.IN_PROGRESS.OCR_SUCCESS_WITH_SSA) {
-        if (_this20.__options.usePreviewUI) {
-          _this20.__hidePreviewUI();
+      if (val === _this19.IN_PROGRESS.OCR_SUCCESS_WITH_SSA) {
+        if (_this19.__options.usePreviewUI) {
+          _this19.__hidePreviewUI();
         }
       }
-      yield _this20.__sleep(1); // for UI update
+      yield _this19.__sleep(1); // for UI update
     })();
   }
-
   __updatePreviewUI(recognizedImage) {
-    var {
-      previewUIWrap,
-      previewImage
-    } = detector.getOCRElements();
+    var _detector$getOCREleme8 = detector.getOCRElements(),
+      previewUIWrap = _detector$getOCREleme8.previewUIWrap,
+      previewImage = _detector$getOCREleme8.previewImage;
     previewImage.src = recognizedImage;
     var imgStyle = {
       'max-width': '70%',
@@ -2352,11 +2483,10 @@ class UseBOCR {
     if (context) {
       _this_ = context;
     }
-    var {
-      video,
-      previewUIWrap,
-      previewImage
-    } = detector.getOCRElements();
+    var _detector$getOCREleme9 = detector.getOCRElements(),
+      video = _detector$getOCREleme9.video,
+      previewUIWrap = _detector$getOCREleme9.previewUIWrap,
+      previewImage = _detector$getOCREleme9.previewImage;
     _this_.__setStyle(video, {
       display: 'block'
     });
@@ -2365,16 +2495,14 @@ class UseBOCR {
     });
     previewImage.src = '';
   }
-  __setResolution(_ref12) {
-    var {
-      width,
-      height
-    } = _ref12;
+  __setResolution(_ref20) {
+    var width = _ref20.width,
+      height = _ref20.height;
     this.__resolutionWidth = width;
     this.__resolutionHeight = height;
   }
   __getInputDevices() {
-    var _this21 = this;
+    var _this20 = this;
     return _asyncToGenerator(function* () {
       // throw error if navigator.mediaDevices is not supported
       if (!navigator.mediaDevices) {
@@ -2391,7 +2519,7 @@ class UseBOCR {
               if (device.getCapabilities) {
                 var _cap$facingMode;
                 var cap = device.getCapabilities();
-                if (cap !== null && cap !== void 0 && (_cap$facingMode = cap.facingMode) !== null && _cap$facingMode !== void 0 && _cap$facingMode.includes(_this21.__facingModeConstraint)) {
+                if (cap !== null && cap !== void 0 && (_cap$facingMode = cap.facingMode) !== null && _cap$facingMode !== void 0 && _cap$facingMode.includes(_this20.__facingModeConstraint)) {
                   var _device$label;
                   var isUltraCameraReg = /ultra|울트라/gi;
                   if (isUltraCameraReg.test((_device$label = device.label) === null || _device$label === void 0 ? void 0 : _device$label.toLowerCase())) continue;
@@ -2413,7 +2541,7 @@ class UseBOCR {
           }
         }
       }
-      _this21.__debug("camera = ".concat(camera, ", camera.length = ").concat(camera.length));
+      _this20.__debug("camera = ".concat(camera, ", camera.length = ").concat(camera.length));
       return camera;
     })();
   }
@@ -2439,33 +2567,33 @@ class UseBOCR {
     });
   }
   __setupDomElements() {
-    var _this22 = this;
+    var _this21 = this;
     return _asyncToGenerator(function* () {
-      var {
-        ocr,
-        video,
-        canvas,
-        rotationCanvas,
-        guideBox,
-        videoWrap,
-        guideBoxWrap,
-        maskBoxWrap,
-        preventToFreezeVideo,
-        customUIWrap,
-        topUI,
-        middleUI,
-        bottomUI,
-        captureUIWrap,
-        captureUI,
-        captureButton,
-        previewUIWrap,
-        previewUI,
-        previewImage,
-        switchUIWrap,
-        switchUI,
-        preloadingUIWrap,
-        preloadingUI
-      } = detector.getOCRElements();
+      if (_this21.__duoCamera) _this21.stopStream();
+      var _detector$getOCREleme0 = detector.getOCRElements(),
+        ocr = _detector$getOCREleme0.ocr,
+        video = _detector$getOCREleme0.video,
+        canvas = _detector$getOCREleme0.canvas,
+        rotationCanvas = _detector$getOCREleme0.rotationCanvas,
+        guideBox = _detector$getOCREleme0.guideBox,
+        videoWrap = _detector$getOCREleme0.videoWrap,
+        guideBoxWrap = _detector$getOCREleme0.guideBoxWrap,
+        maskBoxWrap = _detector$getOCREleme0.maskBoxWrap,
+        preventToFreezeVideo = _detector$getOCREleme0.preventToFreezeVideo,
+        customUIWrap = _detector$getOCREleme0.customUIWrap,
+        topUI = _detector$getOCREleme0.topUI,
+        middleUI = _detector$getOCREleme0.middleUI,
+        bottomUI = _detector$getOCREleme0.bottomUI,
+        captureUIWrap = _detector$getOCREleme0.captureUIWrap,
+        captureUI = _detector$getOCREleme0.captureUI,
+        captureButton = _detector$getOCREleme0.captureButton,
+        previewUIWrap = _detector$getOCREleme0.previewUIWrap,
+        previewUI = _detector$getOCREleme0.previewUI,
+        previewImage = _detector$getOCREleme0.previewImage,
+        switchUIWrap = _detector$getOCREleme0.switchUIWrap,
+        switchUI = _detector$getOCREleme0.switchUI,
+        preloadingUIWrap = _detector$getOCREleme0.preloadingUIWrap,
+        preloadingUI = _detector$getOCREleme0.preloadingUI;
       if (!ocr) throw new OCRError('ocr div element is not exist', 'WA007');
       if (videoWrap) videoWrap.remove();
       if (guideBoxWrap) guideBoxWrap.remove();
@@ -2477,26 +2605,26 @@ class UseBOCR {
       if (preventToFreezeVideo) preventToFreezeVideo.remove();
       if (customUIWrap) customUIWrap.remove();
       // 각 top, middle, bottom UI를 미사용일 경우 안의 내용을 삭제
-      if (topUI && !_this22.__options.useTopUI) _this22.__clearCustomUI(topUI);
-      if (middleUI && !_this22.__options.useMiddleUI) _this22.__clearCustomUI(middleUI);
-      if (bottomUI && !_this22.__options.useBottomUI) _this22.__clearCustomUI(bottomUI);
+      if (topUI && !_this21.__options.useTopUI) _this21.__clearCustomUI(topUI);
+      if (middleUI && !_this21.__options.useMiddleUI) _this21.__clearCustomUI(middleUI);
+      if (bottomUI && !_this21.__options.useBottomUI) _this21.__clearCustomUI(bottomUI);
       if (captureUIWrap) captureUIWrap.remove();
       // capture UI를 미사용일 경우 안의 내용을 삭제
-      if (captureUI && !_this22.__options.useCaptureUI) _this22.__clearCustomUI(captureUI);
+      if (captureUI && !_this21.__options.useCaptureUI) _this21.__clearCustomUI(captureUI);
       if (previewUIWrap) previewUIWrap.remove();
       // preview UI를 미사용일 경우 안의 내용을 삭제
-      if (previewUI && !_this22.__options.usePreviewUI) _this22.__clearCustomUI(previewUI);
+      if (previewUI && !_this21.__options.usePreviewUI) _this21.__clearCustomUI(previewUI);
       if (switchUIWrap) switchUIWrap.remove();
       // switch UI를 미사용일 경우 안의 내용을 삭제
-      if (switchUI && !_this22.__options.useManualSwitchToServerMode && !_this22.__options.useHybridMode) _this22.__clearCustomUI(switchUI);
+      if (switchUI && !_this21.__options.useManualSwitchToServerMode && !_this21.__options.useHybridMode) _this21.__clearCustomUI(switchUI);
       if (preloadingUIWrap) preloadingUIWrap.remove();
-      var rotationDegree = _this22.__getRotationDegree();
-      _this22.__isRotated90or270 = [90, 270].includes(rotationDegree);
+      var rotationDegree = _this21.__getRotationDegree();
+      _this21.__isRotated90or270 = [90, 270].includes(rotationDegree);
       var ocrStyle = {
         width: '100%',
         height: '100%'
       };
-      _this22.__setStyle(ocr, ocrStyle);
+      _this21.__setStyle(ocr, ocrStyle);
       var wrapStyle = {
         position: 'absolute',
         display: 'flex',
@@ -2514,17 +2642,17 @@ class UseBOCR {
         while (videoWrap.firstChild) {
           videoWrap.removeChild(videoWrap.lastChild);
         }
-        _this22.__setStyle(videoWrap, wrapStyle);
+        _this21.__setStyle(videoWrap, wrapStyle);
       }
       ocr.appendChild(videoWrap);
       maskBoxWrap = document.createElement('svg');
       maskBoxWrap.setAttribute('data-useb-ocr', 'maskBoxWrap');
       maskBoxWrap.setAttribute('fill', 'none');
       maskBoxWrap.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      _this22.__setStyle(maskBoxWrap, wrapStyle);
-      var mask_frame = _this22.__options.maskFrameStyle.base_color + 'ff';
-      if (!!_this22.__options.showClipFrame) {
-        mask_frame = _this22.__options.maskFrameStyle.clip_frame + '55';
+      _this21.__setStyle(maskBoxWrap, wrapStyle);
+      var mask_frame = _this21.__options.maskFrameStyle.base_color + 'ff';
+      if (!!_this21.__options.showClipFrame) {
+        mask_frame = _this21.__options.maskFrameStyle.clip_frame + '55';
       }
       maskBoxWrap.innerHTML = '' + "  <svg id='maskBoxContainer' width='100%' height='100%' fill='none' xmlns='http://www.w3.org/2000/svg'>\n" + "    <mask id='mask-rect'>\n" + "      <rect width='100%' height='100%' fill='white'></rect>\n" + "      <svg x='50%' y='50%' overflow='visible'>\n" + "          <rect id='maskBoxInner'\n" + "            width='400' height='260'\n" + "            x='-200' y='-130'\n" + "            rx='10' ry='10'\n" + "            fill='black' stroke='black'></rect>\n" + '      </svg>\n' + '    </mask>\n' + "    <rect id='maskBoxOuter'\n" + "          x='0' y='0' width='100%' height='100%'\n" + "          fill='" + mask_frame + "' mask='url(#mask-rect)'></rect>\n" + '  </svg>';
       ocr.appendChild(maskBoxWrap);
@@ -2533,53 +2661,21 @@ class UseBOCR {
       video.setAttribute('autoplay', 'true');
       video.setAttribute('muted', 'true');
       video.setAttribute('playsinline', 'true');
-      var videoStyle = {
+      _this21.__setStyle(video, {
         position: 'relative',
         width: '100%'
-      };
-      var rotateCss = 'rotate(' + rotationDegree + 'deg)';
-      var mirrorCss = 'rotateY(180deg)';
-      var rotateAndMirrorCss = mirrorCss + ' ' + rotateCss;
-      if (_this22.__isRotated90or270) {
-        if (_this22.__getMirrorMode()) {
-          videoStyle = _objectSpread(_objectSpread({}, videoStyle), {}, {
-            '-webkit-transform': rotateAndMirrorCss,
-            '-moz-transform': rotateAndMirrorCss,
-            '-o-transform': rotateAndMirrorCss,
-            '-ms-transform': rotateAndMirrorCss,
-            transform: rotateAndMirrorCss
-          });
-        } else {
-          videoStyle = _objectSpread(_objectSpread({}, videoStyle), {}, {
-            '-webkit-transform': rotateCss,
-            '-moz-transform': rotateCss,
-            '-o-transform': rotateCss,
-            '-ms-transform': rotateCss,
-            transform: rotateCss
-          });
-        }
-      } else {
-        if (_this22.__getMirrorMode()) {
-          videoStyle = _objectSpread(_objectSpread({}, videoStyle), {}, {
-            '-webkit-transform': mirrorCss,
-            '-moz-transform': mirrorCss,
-            '-o-transform': mirrorCss,
-            '-ms-transform': mirrorCss,
-            transform: mirrorCss
-          });
-        }
-      }
-      _this22.__setStyle(video, videoStyle);
+      });
+      _this21.__applyVideoTransform(video, rotationDegree);
       videoWrap.appendChild(video);
       guideBoxWrap = document.createElement('div');
       guideBoxWrap.setAttribute('data-useb-ocr', 'guideBoxWrap');
-      _this22.__setStyle(guideBoxWrap, wrapStyle);
+      _this21.__setStyle(guideBoxWrap, wrapStyle);
       ocr.appendChild(guideBoxWrap);
       guideBox = document.createElement('svg');
       guideBox.setAttribute('data-useb-ocr', 'guideBox');
       guideBox.setAttribute('fill', 'none');
       guideBox.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      _this22.__setStyle(guideBox, {
+      _this21.__setStyle(guideBox, {
         width: '100%',
         margin: '0 auto',
         position: 'absolute'
@@ -2588,19 +2684,19 @@ class UseBOCR {
       canvas = document.createElement('canvas');
       canvas.setAttribute('data-useb-ocr', 'canvas');
       var canvasStyle = {
-        display: _this22.__options.showCanvasPreview ? _this22.__isRotated90or270 ? 'none' : 'display' : 'none',
+        display: _this21.__options.showCanvasPreview ? _this21.__isRotated90or270 ? 'none' : 'display' : 'none',
         width: '25%',
         position: 'absolute',
         left: '0px',
         top: '30px',
         border: 'green 2px solid'
       };
-      _this22.__setStyle(canvas, canvasStyle);
+      _this21.__setStyle(canvas, canvasStyle);
       ocr.appendChild(canvas);
       rotationCanvas = document.createElement('canvas');
       rotationCanvas.setAttribute('data-useb-ocr', 'rotationCanvas');
-      _this22.__setStyle(rotationCanvas, {
-        display: _this22.__options.showCanvasPreview ? _this22.__isRotated90or270 ? 'display' : 'none' : 'none',
+      _this21.__setStyle(rotationCanvas, {
+        display: _this21.__options.showCanvasPreview ? _this21.__isRotated90or270 ? 'display' : 'none' : 'none',
         height: '25%',
         position: 'absolute',
         right: '0px',
@@ -2610,7 +2706,7 @@ class UseBOCR {
       ocr.appendChild(rotationCanvas);
       preventToFreezeVideo = document.createElement('div');
       preventToFreezeVideo.setAttribute('data-useb-ocr', 'preventToFreezeVideo');
-      _this22.__setStyle(preventToFreezeVideo, {
+      _this21.__setStyle(preventToFreezeVideo, {
         position: 'absolute',
         bottom: '10',
         right: '10'
@@ -2622,7 +2718,7 @@ class UseBOCR {
       var customUIWrapStyle = _objectSpread(_objectSpread({}, wrapStyle), {}, {
         'flex-direction': 'column'
       });
-      _this22.__setStyle(customUIWrap, customUIWrapStyle);
+      _this21.__setStyle(customUIWrap, customUIWrapStyle);
       ocr.appendChild(customUIWrap);
 
       // 각 top, middle, bottom UI 사용(use)여부와 관계없이 영역을 잡기 위해, div가 없으면 생성
@@ -2647,14 +2743,14 @@ class UseBOCR {
       var captureUIWrapStyle = _objectSpread(_objectSpread({}, wrapStyle), {}, {
         'flex-direction': 'center'
       });
-      _this22.__setStyle(captureUIWrap, captureUIWrapStyle);
+      _this21.__setStyle(captureUIWrap, captureUIWrapStyle);
       ocr.appendChild(captureUIWrap);
-      if (_this22.__options.useCaptureUI) {
-        if (_this22.__isSwitchToServerMode || _this22.__options.useForceCompleteUI) {
+      if (_this21.__options.useCaptureUI) {
+        if (_this21.__isSwitchToServerMode || _this21.__options.useForceCompleteUI) {
           if (!captureUI) {
             captureUI = document.createElement('div');
             captureUI.setAttribute('data-useb-ocr', 'captureUI');
-            _this22.__setStyle(captureUI, {
+            _this21.__setStyle(captureUI, {
               display: 'none',
               cursor: 'pointer'
             });
@@ -2670,7 +2766,7 @@ class UseBOCR {
             captureUI.appendChild(captureButton);
           }
           captureUIWrap.appendChild(captureUI);
-          var _this_ = _this22;
+          var _this_ = _this21;
           var __onClickCaptureButton = function __onClickCaptureButton() {
             if (_this_.__isSwitchToServerMode) {
               detector.getOCRElements().captureButton.setAttribute('is-clicked', 'true');
@@ -2679,7 +2775,7 @@ class UseBOCR {
               });
             } else {
               detector.getOCRElements().captureButton.setAttribute('is-clicked', 'true');
-              _this_.__setStyle(detector.getOCRElements().video, {
+              if (!_this_.__duoCamera) _this_.__setStyle(detector.getOCRElements().video, {
                 display: 'none'
               });
               _this_.__setStyle(detector.getOCRElements().captureButton, {
@@ -2692,7 +2788,7 @@ class UseBOCR {
           });
         }
       }
-      if (_this22.__options.usePreviewUI) {
+      if (_this21.__options.usePreviewUI) {
         previewUIWrap = document.createElement('div');
         previewUIWrap.setAttribute('data-useb-ocr', 'previewUIWrap');
         var previewUIWrapStyle = _objectSpread(_objectSpread({}, wrapStyle), {}, {
@@ -2700,13 +2796,13 @@ class UseBOCR {
           display: 'none',
           'background-color': '#000000aa'
         });
-        _this22.__setStyle(previewUIWrap, previewUIWrapStyle);
+        _this21.__setStyle(previewUIWrap, previewUIWrapStyle);
         ocr.appendChild(previewUIWrap);
         if (!previewUI) {
           previewUI = document.createElement('div');
           previewUI.setAttribute('data-useb-ocr', 'previewUI');
         }
-        _this22.__setStyle(previewUI, _objectSpread(_objectSpread({}, wrapStyle), {}, {
+        _this21.__setStyle(previewUI, _objectSpread(_objectSpread({}, wrapStyle), {}, {
           'flex-direction': 'column',
           width: '',
           height: '',
@@ -2720,7 +2816,7 @@ class UseBOCR {
           previewUI.appendChild(previewImage);
         }
       }
-      if (_this22.__options.useManualSwitchToServerMode || _this22.__options.useHybridMode) {
+      if (_this21.__options.useManualSwitchToServerMode || _this21.__options.useHybridMode) {
         switchUIWrap = document.createElement('div');
         switchUIWrap.setAttribute('data-useb-ocr', 'switchUIWrap');
         var switchUIWrapStyle = _objectSpread(_objectSpread({}, wrapStyle), {}, {
@@ -2731,7 +2827,7 @@ class UseBOCR {
           'flex-direction': 'column-reverse',
           'z-index': 1
         });
-        _this22.__setStyle(switchUIWrap, switchUIWrapStyle);
+        _this21.__setStyle(switchUIWrap, switchUIWrapStyle);
         ocr.appendChild(switchUIWrap);
         if (!switchUI) {
           switchUI = document.createElement('div');
@@ -2747,30 +2843,30 @@ class UseBOCR {
           switchHTML += "</div>";
           switchUI.innerHTML = switchHTML;
         }
-        _this22.__setStyle(switchUI, {
+        _this21.__setStyle(switchUI, {
           overflow: 'hidden'
         });
         switchUIWrap.appendChild(switchUI);
 
         // 하이브리드 모드: WASM이 이미 로드되었으면 토글 표시, 아니면 숨김
-        if (_this22.__options.useHybridMode) {
-          if (_this22.__hybridModeState === 'WASM_LOADED') {
-            _this22.__setStyle(switchUIWrap, {
+        if (_this21.__options.useHybridMode) {
+          if (_this21.__hybridModeState === 'WASM_LOADED') {
+            _this21.__setStyle(switchUIWrap, {
               display: 'flex'
             });
           } else {
-            _this22.__setStyle(switchUIWrap, {
+            _this21.__setStyle(switchUIWrap, {
               display: 'none'
             });
           }
         }
-        if (_this22.__options.useManualSwitchToServerMode || _this22.__options.useHybridMode) {
+        if (_this21.__options.useManualSwitchToServerMode || _this21.__options.useHybridMode) {
           var _switchUI;
           var switchCheckbox = (_switchUI = switchUI) === null || _switchUI === void 0 ? void 0 : _switchUI.getElementsByTagName('input')[0];
           if (switchCheckbox) {
-            var _this_2 = _this22;
+            var _this_2 = _this21;
             var __onClickSwitchUI = /*#__PURE__*/function () {
-              var _ref13 = _asyncToGenerator(function* (event) {
+              var _ref21 = _asyncToGenerator(function* (event) {
                 _this_2.__isSwitchToServerMode = event.target.checked;
 
                 // 하이브리드 모드 일때 플래그 설정
@@ -2780,8 +2876,8 @@ class UseBOCR {
                 clearTimeout(_this_2.__requestAnimationFrameId);
                 yield _this_2.restartOCR(_this_2.__ocrType, _this_2.__onSuccess, _this_2.__onFailure, _this_2.__onInProgressChange, _this_2.__serverOCRPreprocessor, true);
               });
-              return function __onClickSwitchUI(_x15) {
-                return _ref13.apply(this, arguments);
+              return function __onClickSwitchUI(_x14) {
+                return _ref21.apply(this, arguments);
               };
             }();
             switchCheckbox.addEventListener('click', __onClickSwitchUI, {
@@ -2797,50 +2893,50 @@ class UseBOCR {
         display: 'none',
         'background-color': '#000000ff'
       });
-      _this22.__setStyle(preloadingUIWrap, preloadingUIWrapStyle);
+      _this21.__setStyle(preloadingUIWrap, preloadingUIWrapStyle);
       ocr.appendChild(preloadingUIWrap);
       if (!preloadingUI) {
         preloadingUI = document.createElement('div');
         preloadingUI.setAttribute('data-useb-ocr', 'preloadingUI');
         preloadingUI.setAttribute('class', 'text-info');
         preloadingUI.innerHTML = '' + '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="background: none; display: block; shape-rendering: auto;" width="32px" height="32px" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid">\n' + '  <circle cx="84" cy="50" r="10" fill="#ffffffff">\n' + '    <animate attributeName="r" repeatCount="indefinite" dur="0.5555555555555556s" calcMode="spline" keyTimes="0;1" values="10;0" keySplines="0 0.5 0.5 1" begin="0s"></animate>\n' + '    <animate attributeName="fill" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" values="#86868600;#86868600;#86868600;#86868600;#86868600" begin="0s"></animate>\n' + '  </circle>' + '  <circle cx="16" cy="50" r="10" fill="#ffffffff">\n' + '    <animate attributeName="r" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="0;0;10;10;10" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="0s"></animate>\n' + '    <animate attributeName="cx" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="16;16;16;50;84" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="0s"></animate>\n' + '  </circle>' + '  <circle cx="50" cy="50" r="10" fill="#ffffffff">\n' + '    <animate attributeName="r" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="0;0;10;10;10" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="-0.5555555555555556s"></animate>\n' + '    <animate attributeName="cx" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="16;16;16;50;84" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="-0.5555555555555556s"></animate>\n' + '  </circle>' + '  <circle cx="84" cy="50" r="10" fill="#ffffffff">\n' + '    <animate attributeName="r" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="0;0;10;10;10" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="-1.1111111111111112s"></animate>\n' + '    <animate attributeName="cx" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="16;16;16;50;84" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="-1.1111111111111112s"></animate>\n' + '  </circle>' + '  <circle cx="16" cy="50" r="10" fill="#ffffffff">\n' + '    <animate attributeName="r" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="0;0;10;10;10" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="-1.6666666666666665s"></animate>\n' + '    <animate attributeName="cx" repeatCount="indefinite" dur="2.2222222222222223s" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" values="16;16;16;50;84" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1" begin="-1.6666666666666665s"></animate>\n' + '  </circle>' + '</svg>';
-        if (_this22.__options.preloadingUITextMsg === '' || _this22.__options.preloadingUITextMsg) {
-          preloadingUI.innerHTML += _this22.__options.preloadingUITextMsg;
+        if (_this21.__options.preloadingUITextMsg === '' || _this21.__options.preloadingUITextMsg) {
+          preloadingUI.innerHTML += _this21.__options.preloadingUITextMsg;
         }
       }
-      _this22.__setStyle(preloadingUI, _objectSpread(_objectSpread({}, wrapStyle), {}, {
+      _this21.__setStyle(preloadingUI, _objectSpread(_objectSpread({}, wrapStyle), {}, {
         'flex-direction': 'column'
       }));
       preloadingUIWrap.appendChild(preloadingUI);
 
       // loading UI 위치 자리잡게 하기 위해
-      yield _this22.__initStyle();
+      yield _this21.__initStyle();
 
       // 화면과도 현상 해결
-      _this22.__setStyle(ocr, {
+      _this21.__setStyle(ocr, {
         display: ''
       });
-      _this22.__ocr = ocr;
-      _this22.__canvas = canvas;
-      _this22.__rotationCanvas = rotationCanvas;
-      _this22.__video = video;
-      _this22.__videoWrap = videoWrap;
-      _this22.__guideBox = guideBox;
-      _this22.__guideBoxWrap = guideBoxWrap;
-      _this22.__maskBoxWrap = maskBoxWrap;
-      _this22.__preventToFreezeVideo = preventToFreezeVideo;
-      _this22.__customUIWrap = customUIWrap;
-      _this22.__topUI = topUI;
-      _this22.__middleUI = middleUI;
-      _this22.__bottomUI = bottomUI;
-      _this22.__captureUIWrap = captureUIWrap;
-      _this22.__captureUI = captureUI;
-      _this22.__captureButton = captureButton;
-      _this22.__previewUIWrap = previewUIWrap;
-      _this22.__previewUI = previewUI;
-      _this22.__previewImage = previewImage;
-      _this22.__switchUIWrap = switchUIWrap;
-      _this22.__switchUI = switchUI;
+      _this21.__ocr = ocr;
+      _this21.__canvas = canvas;
+      _this21.__rotationCanvas = rotationCanvas;
+      _this21.__video = video;
+      _this21.__videoWrap = videoWrap;
+      _this21.__guideBox = guideBox;
+      _this21.__guideBoxWrap = guideBoxWrap;
+      _this21.__maskBoxWrap = maskBoxWrap;
+      _this21.__preventToFreezeVideo = preventToFreezeVideo;
+      _this21.__customUIWrap = customUIWrap;
+      _this21.__topUI = topUI;
+      _this21.__middleUI = middleUI;
+      _this21.__bottomUI = bottomUI;
+      _this21.__captureUIWrap = captureUIWrap;
+      _this21.__captureUI = captureUI;
+      _this21.__captureButton = captureButton;
+      _this21.__previewUIWrap = previewUIWrap;
+      _this21.__previewUI = previewUI;
+      _this21.__previewImage = previewImage;
+      _this21.__switchUIWrap = switchUIWrap;
+      _this21.__switchUI = switchUI;
       return {
         ocr,
         canvas,
@@ -2870,9 +2966,8 @@ class UseBOCR {
     this.__setStyle(detector.getOCRElements().video, {
       display: ''
     });
-    var {
-      captureButton
-    } = detector.getOCRElements();
+    var _detector$getOCREleme1 = detector.getOCRElements(),
+      captureButton = _detector$getOCREleme1.captureButton;
     if (captureButton) {
       captureButton.setAttribute('is-clicked', 'false');
       this.__setStyle(captureButton, {
@@ -2881,9 +2976,8 @@ class UseBOCR {
     }
   }
   __isClickedCaptureButton() {
-    var {
-      captureButton
-    } = detector.getOCRElements();
+    var _detector$getOCREleme10 = detector.getOCRElements(),
+      captureButton = _detector$getOCREleme10.captureButton;
     return captureButton ? captureButton.getAttribute('is-clicked') === 'true' : false;
   }
   exitFullscreen(video) {
@@ -2899,40 +2993,39 @@ class UseBOCR {
     }
   }
   __setupVideo(isPassport) {
-    var _this23 = this;
+    var _this22 = this;
     return _asyncToGenerator(function* () {
       // wasm 인식성능 최적화된 해상도 (1080 x 720)
       // 원본이미지 정방형 비율 사용시 1080 x 1080
-      var resolution = _this23.__options.useOriginImageSquareRatio ? {
+      var resolution = _this22.__options.useOriginImageSquareRatio ? {
         width: 1080,
         height: 1080
       } : {
         width: 1080,
         height: 720
       };
-      _this23.__setResolution(resolution);
-      _this23.__camSetComplete = false;
-      var {
-        video,
-        canvas,
-        rotationCanvas
-      } = detector.getOCRElements();
-      var camera = yield _this23.__getInputDevices();
+      _this22.__setResolution(resolution);
+      _this22.__camSetComplete = false;
+      var _detector$getOCREleme11 = detector.getOCRElements(),
+        video = _detector$getOCREleme11.video,
+        canvas = _detector$getOCREleme11.canvas,
+        rotationCanvas = _detector$getOCREleme11.rotationCanvas;
+      var camera = yield _this22.__getInputDevices();
       // console.log('videoDevices :: ', camera)
 
-      _this23.checkUIOrientation();
+      _this22.checkUIOrientation();
       var constraintWidth, constraintHeight;
-      if (_this23.__options.cameraResolutionCriteria === 'highQuality') {
+      if (_this22.__options.cameraResolutionCriteria === 'highQuality') {
         // 카메라 해상도 설정 : 화질 우선
         // 1920 x 1080이 가능한경우 사용 아니면 1280 x 720 사용
-        constraintWidth = _this23.__options.useOriginImageSquareRatio ? {
+        constraintWidth = _this22.__options.useOriginImageSquareRatio ? {
           ideal: 1080,
           min: 720
         } : {
           ideal: 1920,
           min: 1280
         };
-        constraintHeight = _this23.__options.useOriginImageSquareRatio ? {
+        constraintHeight = _this22.__options.useOriginImageSquareRatio ? {
           ideal: 1080,
           min: 720
         } : {
@@ -2946,12 +3039,12 @@ class UseBOCR {
         // 사유 : 갤럭시 entry 모델(A시리즈 / Wide 모델 등)에서 1920 x 1080 처리시 비율이 이상해짐(홀쭉이됨)
         // 항상 1280 x 720을 사용하도록 변경
         // 원본이미지 정방형 비율 사용하면 720 x 720을 사용하도록 함
-        constraintWidth = _this23.__options.useOriginImageSquareRatio ? {
+        constraintWidth = _this22.__options.useOriginImageSquareRatio ? {
           ideal: 1080
         } : {
           ideal: 1280
         };
-        constraintHeight = _this23.__options.useOriginImageSquareRatio ? {
+        constraintHeight = _this22.__options.useOriginImageSquareRatio ? {
           ideal: 1080
         } : {
           ideal: 720
@@ -2964,7 +3057,7 @@ class UseBOCR {
             ideal: 1
           },
           facingMode: {
-            ideal: _this23.__facingModeConstraint
+            ideal: _this22.__facingModeConstraint
           },
           focusMode: {
             ideal: 'continuous'
@@ -2983,11 +3076,11 @@ class UseBOCR {
       // 최초 진입 이어서 videoDeivce 리스트를 가져올 수 없으면,
       // getUserMedia를 임의 호출하여 권한을 받은뒤 다시 가져옴
       if (camera.length === 0) {
-        _this23.__debug('cannot to get camera devices. so, try to get camera devices again');
-        _this23.__debug("constraints : ".concat(JSON.stringify(constraints)));
-        _this23.__stream = yield navigator.mediaDevices.getUserMedia(constraints);
-        _this23.stopStream();
-        camera = yield _this23.__getInputDevices();
+        _this22.__debug('cannot to get camera devices. so, try to get camera devices again');
+        _this22.__debug("constraints : ".concat(JSON.stringify(constraints)));
+        _this22.__stream = yield navigator.mediaDevices.getUserMedia(constraints);
+        _this22.stopStream();
+        camera = yield _this22.__getInputDevices();
         constraints.video.deviceId = camera.length ? {
           ideal: camera[camera.length - 1]
         } : null;
@@ -2996,13 +3089,13 @@ class UseBOCR {
       // 갤럭시 wide 등 저사양 기기에서 FHD 해상도 카메라 사용시 홀쭉이되는 현상 방지
       // 저사양 기기 판단기준 : 후면카메라의 개수가 1개라는 가정
       if (camera.length <= 1) {
-        _this23.__debug('maybe device is entry model such as galaxy wide');
-        constraints.video.width = _this23.__options.useOriginImageSquareRatio ? {
+        _this22.__debug('maybe device is entry model such as galaxy wide');
+        constraints.video.width = _this22.__options.useOriginImageSquareRatio ? {
           ideal: 720
         } : {
           ideal: 1280
         };
-        constraints.video.height = _this23.__options.useOriginImageSquareRatio ? {
+        constraints.video.height = _this22.__options.useOriginImageSquareRatio ? {
           ideal: 720
         } : {
           ideal: 720
@@ -3013,7 +3106,7 @@ class UseBOCR {
         //   `${a}${track.kind == 'video' ? 'Camera' : 'Microphone'} (${track.readyState}): ${track.label}${b}`;
 
         var stream = yield navigator.mediaDevices.getUserMedia(constraints);
-        _this23.__debug("constraints : ".concat(JSON.stringify(constraints)));
+        _this22.__debug("constraints : ".concat(JSON.stringify(constraints)));
         // this.__debug('videoTracks :: ', stream.getVideoTracks());
         var streamSettings = stream.getVideoTracks()[0].getSettings();
         // this.__debug(
@@ -3022,16 +3115,20 @@ class UseBOCR {
         // );
         // this.__debug('stream :: ', stream.getVideoTracks()[0].getConstraints());
         // this.__debug('streamSettings :: ', streamSettings);
-        _this23.__debug("stream width * height :: ".concat(streamSettings.width, " * ").concat(streamSettings.height));
-        _this23.__debug('stream width / height :: ' + streamSettings.width / streamSettings.height);
-        _this23.__debug('stream aspectRatio :: ' + streamSettings.aspectRatio);
-        _this23.__debug('stream facingMode :: ' + streamSettings.facingMode);
-        [canvas.width, canvas.height] = [_this23.__resolutionWidth, _this23.__resolutionHeight];
-        if (_this23.__isRotated90or270) {
-          [rotationCanvas.width, rotationCanvas.height] = [_this23.__resolutionHeight, _this23.__resolutionWidth];
+        _this22.__debug("stream width * height :: ".concat(streamSettings.width, " * ").concat(streamSettings.height));
+        _this22.__debug('stream width / height :: ' + streamSettings.width / streamSettings.height);
+        _this22.__debug('stream aspectRatio :: ' + streamSettings.aspectRatio);
+        _this22.__debug('stream facingMode :: ' + streamSettings.facingMode);
+        var _ref22 = [_this22.__resolutionWidth, _this22.__resolutionHeight];
+        canvas.width = _ref22[0];
+        canvas.height = _ref22[1];
+        if (_this22.__isRotated90or270) {
+          var _ref23 = [_this22.__resolutionHeight, _this22.__resolutionWidth];
+          rotationCanvas.width = _ref23[0];
+          rotationCanvas.height = _ref23[1];
         }
         video.srcObject = stream;
-        _this23.__stream = stream;
+        _this22.__stream = stream;
       } catch (e) {
         void 0;
         throw e;
@@ -3039,22 +3136,21 @@ class UseBOCR {
     })();
   }
   __initStyle() {
-    var _this24 = this;
+    var _this23 = this;
     return _asyncToGenerator(function* () {
       void 0;
-      var {
-        ocr,
-        guideBox,
-        maskBoxWrap,
-        topUI,
-        middleUI,
-        bottomUI,
-        captureUI
-      } = detector.getOCRElements();
-      _this24.__setStyle(captureUI, {
+      var _detector$getOCREleme12 = detector.getOCRElements(),
+        ocr = _detector$getOCREleme12.ocr,
+        guideBox = _detector$getOCREleme12.guideBox,
+        maskBoxWrap = _detector$getOCREleme12.maskBoxWrap,
+        topUI = _detector$getOCREleme12.topUI,
+        middleUI = _detector$getOCREleme12.middleUI,
+        bottomUI = _detector$getOCREleme12.bottomUI,
+        captureUI = _detector$getOCREleme12.captureUI;
+      _this23.__setStyle(captureUI, {
         display: 'none'
       });
-      _this24.checkUIOrientation();
+      _this23.checkUIOrientation();
 
       // 기준정보
       var baseWidth = 400;
@@ -3064,11 +3160,11 @@ class UseBOCR {
       var guideBoxWidth, guideBoxHeight;
       var calcOcrClientWidth = ocr.clientWidth;
       var calcOcrClientHeight = ocr.clientHeight;
-      var borderWidth = _this24.__options.frameBorderStyle.width;
-      var borderRadius = _this24.__options.frameBorderStyle.radius;
-      var guideBoxRatioByWidth = _this24.__guideBoxRatioByWidth;
-      var videoRatioByHeight = _this24.__videoRatioByHeight;
-      if (_this24.__uiOrientation === 'portrait') {
+      var borderWidth = _this23.__options.frameBorderStyle.width;
+      var borderRadius = _this23.__options.frameBorderStyle.radius;
+      var guideBoxRatioByWidth = _this23.__guideBoxRatioByWidth;
+      var videoRatioByHeight = _this23.__videoRatioByHeight;
+      if (_this23.__uiOrientation === 'portrait') {
         // 세로 UI && 세로 비디오로 간주
         // 가로 기준으로 가이드박스 계산
         guideBoxWidth = calcOcrClientWidth * guideBoxRatioByWidth;
@@ -3082,10 +3178,10 @@ class UseBOCR {
       }
       var guideBoxWidthIncludeBorder = guideBoxWidth + borderWidth * 2;
       var guideBoxHeightIncludeBorder = guideBoxHeight + borderWidth * 2;
-      var reducedGuideBoxWidth = guideBoxWidthIncludeBorder * _this24.__guideBoxReduceRatio;
-      var reducedGuideBoxHeight = guideBoxHeightIncludeBorder * _this24.__guideBoxReduceRatio;
+      var reducedGuideBoxWidth = guideBoxWidthIncludeBorder * _this23.__guideBoxReduceRatio;
+      var reducedGuideBoxHeight = guideBoxHeightIncludeBorder * _this23.__guideBoxReduceRatio;
       if (topUI) {
-        _this24.__setStyle(topUI, {
+        _this23.__setStyle(topUI, {
           'padding-bottom': '10px',
           height: (calcOcrClientHeight - guideBoxHeightIncludeBorder) / 2 + 'px',
           display: 'flex',
@@ -3093,7 +3189,7 @@ class UseBOCR {
         });
       }
       if (middleUI) {
-        _this24.__setStyle(middleUI, {
+        _this23.__setStyle(middleUI, {
           width: reducedGuideBoxWidth - borderWidth * 2 + 'px',
           height: reducedGuideBoxHeight - borderWidth * 2 + 'px',
           display: 'flex',
@@ -3103,7 +3199,7 @@ class UseBOCR {
         });
       }
       if (bottomUI) {
-        _this24.__setStyle(bottomUI, {
+        _this23.__setStyle(bottomUI, {
           'padding-top': '10px',
           height: (calcOcrClientHeight - guideBoxHeightIncludeBorder) / 2 + 'px',
           display: 'flex',
@@ -3111,7 +3207,7 @@ class UseBOCR {
         });
       }
       var videoInnerGap = 2; // 미세하게 maskBoxInner보다 guideBox가 작은것 보정
-      _this24.__setStyle(guideBox, {
+      _this23.__setStyle(guideBox, {
         width: reducedGuideBoxWidth - videoInnerGap + 'px',
         height: reducedGuideBoxHeight - videoInnerGap + 'px',
         backgroundColor: 'transparent'
@@ -3132,35 +3228,33 @@ class UseBOCR {
     })();
   }
   __adjustStyle() {
-    var _this25 = this;
+    var _this24 = this;
     return _asyncToGenerator(function* () {
       var __calcGuideBoxCriteria = (a, b) => {
-        if (_this25.__options.calcGuideBoxCriteria === 'cameraResolution') {
+        if (_this24.__options.calcGuideBoxCriteria === 'cameraResolution') {
           return Math.min(a, b);
-        } else if (_this25.__options.calcGuideBoxCriteria === 'ocrViewSize') {
+        } else if (_this24.__options.calcGuideBoxCriteria === 'ocrViewSize') {
           return Math.max(a, b);
         } else {
           return Math.min(a, b); // default : cameraResolution
         }
       };
-
       void 0;
-      var {
-        ocr,
-        video,
-        guideBox,
-        maskBoxWrap,
-        topUI,
-        middleUI,
-        bottomUI,
-        captureUIWrap,
-        captureUI,
-        captureButton
-      } = detector.getOCRElements();
-      _this25.__setStyle(captureUI, {
+      var _detector$getOCREleme13 = detector.getOCRElements(),
+        ocr = _detector$getOCREleme13.ocr,
+        video = _detector$getOCREleme13.video,
+        guideBox = _detector$getOCREleme13.guideBox,
+        maskBoxWrap = _detector$getOCREleme13.maskBoxWrap,
+        topUI = _detector$getOCREleme13.topUI,
+        middleUI = _detector$getOCREleme13.middleUI,
+        bottomUI = _detector$getOCREleme13.bottomUI,
+        captureUIWrap = _detector$getOCREleme13.captureUIWrap,
+        captureUI = _detector$getOCREleme13.captureUI,
+        captureButton = _detector$getOCREleme13.captureButton;
+      _this24.__setStyle(captureUI, {
         display: 'none'
       });
-      var isAlienBack = _this25.__ocrType === 'alien-back';
+      var isAlienBack = _this24.__ocrType === 'alien-back';
 
       // 기준정보
       var baseWidth = isAlienBack ? 260 : 400;
@@ -3174,35 +3268,39 @@ class UseBOCR {
       var calcVideoHeight = video.videoHeight || 0;
       var calcVideoClientWidth = video.clientWidth || 0;
       var calcVideoClientHeight = video.clientHeight || 0;
-      var calcVideoOrientation = _this25.__videoOrientation;
+      var calcVideoOrientation = _this24.__videoOrientation;
       if (calcVideoWidth === 0 || calcVideoHeight === 0 || calcVideoClientWidth === 0 || calcVideoClientHeight === 0) {
         return;
       }
-      var borderWidth = _this25.__options.frameBorderStyle.width;
-      var borderRadius = _this25.__options.frameBorderStyle.radius;
-      if (_this25.__isRotated90or270) {
-        [calcVideoWidth, calcVideoHeight] = [calcVideoHeight, calcVideoWidth];
-        [calcVideoClientWidth, calcVideoClientHeight] = [calcVideoClientHeight, calcVideoClientWidth];
-        calcVideoOrientation = _this25.__videoOrientation === 'portrait' ? 'landscape' : 'portrait';
+      var borderWidth = _this24.__options.frameBorderStyle.width;
+      var borderRadius = _this24.__options.frameBorderStyle.radius;
+      if (_this24.__isRotated90or270) {
+        var _ref24 = [calcVideoHeight, calcVideoWidth];
+        calcVideoWidth = _ref24[0];
+        calcVideoHeight = _ref24[1];
+        var _ref25 = [calcVideoClientHeight, calcVideoClientWidth];
+        calcVideoClientWidth = _ref25[0];
+        calcVideoClientHeight = _ref25[1];
+        calcVideoOrientation = _this24.__videoOrientation === 'portrait' ? 'landscape' : 'portrait';
       }
       var newVideoWidth = calcVideoClientWidth;
       var newVideoHeight = calcVideoClientHeight;
-      var guideBoxRatioByWidth = _this25.__guideBoxRatioByWidth; // 너비에 따른 가이드박스 비율, 1
-      var videoRatioByHeight = _this25.__videoRatioByHeight; // 높이에 따른 비디오 비율, 0.9
+      var guideBoxRatioByWidth = _this24.__guideBoxRatioByWidth; // 너비에 따른 가이드박스 비율, 1
+      var videoRatioByHeight = _this24.__videoRatioByHeight; // 높이에 따른 비디오 비율, 0.9
       var newVideoRatioByWidth = calcVideoClientHeight / calcVideoClientWidth; // 비디오 UI 높이/너비
       var newVideoRatioByHeight = calcVideoClientWidth / calcVideoClientHeight; // 비디오 UI 너비/높이
 
-      if (_this25.__uiOrientation === 'portrait') {
+      if (_this24.__uiOrientation === 'portrait') {
         // 세로 UI
-        _this25.__setStyle(captureUIWrap, {
+        _this24.__setStyle(captureUIWrap, {
           'justify-content': 'center',
           'align-items': 'flex-end'
         });
         // video 가로 기준 100% 유지 (변경없음)
-        if (calcVideoOrientation === _this25.__uiOrientation) {
+        if (calcVideoOrientation === _this24.__uiOrientation) {
           // 카메라도 세로
           // 세로 UI && 세로 비디오
-          if (_this25.__options.useOriginImageSquareRatio) {
+          if (_this24.__options.useOriginImageSquareRatio) {
             // 신분증 원본이미지 정방형 옵션 사용 시
             // 비디오 너비를 기준으로 가이드박스 너비를 먼저 계산
             if (isAlienBack) {
@@ -3225,7 +3323,7 @@ class UseBOCR {
         } else {
           // 카메라는 가로
           // 세로 UI && 가로 비디오
-          if (_this25.__options.useOriginImageSquareRatio) {
+          if (_this24.__options.useOriginImageSquareRatio) {
             // 신분증 원본이미지 정방형 옵션 사용 시
             // 비디오 높이를 기준으로 가이드박스 너비를 먼저 계산
             if (isAlienBack) {
@@ -3245,16 +3343,16 @@ class UseBOCR {
         }
       } else {
         // 가로 UI
-        _this25.__setStyle(captureUIWrap, {
+        _this24.__setStyle(captureUIWrap, {
           'justify-content': 'end',
           'align-items': 'center'
         });
-        if (calcVideoOrientation === _this25.__uiOrientation) {
+        if (calcVideoOrientation === _this24.__uiOrientation) {
           // 가로 UI && 가로 비디오
           // 비디오를 가로 UI의 height 기준으로 줄이고
           // 가로 UI height 기준으로 비디오의 width 계산
 
-          if (_this25.__options.useOriginImageSquareRatio) {
+          if (_this24.__options.useOriginImageSquareRatio) {
             // 신분증 원본이미지 정방형 옵션 사용 시
             // UI높이를 기준으로 가이드박스 너비를 먼저 계산
             if (isAlienBack) {
@@ -3296,7 +3394,7 @@ class UseBOCR {
         } else {
           // 가로 UI && 세로 비디오
           // 가로 기준으로 가이드박스 계산
-          if (_this25.__options.useOriginImageSquareRatio) {
+          if (_this24.__options.useOriginImageSquareRatio) {
             // 신분증 원본이미지 정방형 옵션 사용 시
             // UI높이를 기준으로 가이드박스 너비를 먼저 계산
             guideBoxWidth = __calcGuideBoxCriteria(calcOcrClientHeight, calcVideoHeight);
@@ -3326,12 +3424,12 @@ class UseBOCR {
       }
 
       // calcGuideBoxCriteria(카메라 해상도 설정 기준)가 ocrViewSize(화면 크기) 기준일때
-      if (_this25.__options.calcGuideBoxCriteria === 'ocrViewSize') {
+      if (_this24.__options.calcGuideBoxCriteria === 'ocrViewSize') {
         // guideBoxHeight 이 calcOcrClientHeight 보다 큰경우(가이드박스가 화면을 넘어가는 경우) 다시 계산
         if (guideBoxHeight > calcOcrClientHeight) {
-          if (_this25.__options.useOriginImageSquareRatio) {
+          if (_this24.__options.useOriginImageSquareRatio) {
             if (isAlienBack) {
-              guideBoxHeight = Math.min(_this25.__uiOrientation === 'portrait' ? calcVideoClientHeight : calcOcrClientHeight, calcVideoHeight); // prettier-ignore
+              guideBoxHeight = Math.min(_this24.__uiOrientation === 'portrait' ? calcVideoClientHeight : calcOcrClientHeight, calcVideoHeight); // prettier-ignore
               guideBoxWidth = guideBoxHeight / scannerFrameRatio;
               newVideoWidth = guideBoxHeight;
               newVideoHeight = newVideoWidth * newVideoRatioByWidth;
@@ -3357,17 +3455,26 @@ class UseBOCR {
           newVideoHeight = newVideoWidth * newVideoRatioByWidth;
         }
       }
-      _this25.__cropImageSizeWidth = Math.min(guideBoxWidth, newVideoWidth);
-      _this25.__cropImageSizeHeight = Math.min(guideBoxHeight, newVideoHeight);
-      if (_this25.__isRotated90or270) {
-        [newVideoWidth, newVideoHeight] = [newVideoHeight, newVideoWidth];
+      if (_this24.__isRotated90or270 && guideBoxWidth > 0 && guideBoxHeight > 0) {
+        var availableWidth = Math.max(0, calcOcrClientWidth - borderWidth * 2);
+        var availableHeight = Math.max(0, calcOcrClientHeight - borderWidth * 2);
+        var guideScale = Math.min(1, availableWidth / guideBoxWidth, availableHeight / guideBoxHeight);
+        guideBoxWidth *= guideScale;
+        guideBoxHeight *= guideScale;
+      }
+      _this24.__cropImageSizeWidth = Math.min(guideBoxWidth, newVideoWidth);
+      _this24.__cropImageSizeHeight = Math.min(guideBoxHeight, newVideoHeight);
+      if (_this24.__isRotated90or270) {
+        var _ref26 = [newVideoHeight, newVideoWidth];
+        newVideoWidth = _ref26[0];
+        newVideoHeight = _ref26[1];
       }
       var guideBoxWidthIncludeBorder = guideBoxWidth + borderWidth * 2;
       var guideBoxHeightIncludeBorder = guideBoxHeight + borderWidth * 2;
-      var reducedGuideBoxWidth = guideBoxWidthIncludeBorder * _this25.__guideBoxReduceRatio;
-      var reducedGuideBoxHeight = guideBoxHeightIncludeBorder * _this25.__guideBoxReduceRatio;
+      var reducedGuideBoxWidth = guideBoxWidthIncludeBorder * _this24.__guideBoxReduceRatio;
+      var reducedGuideBoxHeight = guideBoxHeightIncludeBorder * _this24.__guideBoxReduceRatio;
       if (topUI) {
-        _this25.__setStyle(topUI, {
+        _this24.__setStyle(topUI, {
           'padding-bottom': '10px',
           height: (calcOcrClientHeight - guideBoxHeightIncludeBorder) / 2 + 'px',
           display: 'flex',
@@ -3375,7 +3482,7 @@ class UseBOCR {
         });
       }
       if (middleUI) {
-        _this25.__setStyle(middleUI, {
+        _this24.__setStyle(middleUI, {
           width: reducedGuideBoxWidth - borderWidth * 2 + 'px',
           height: reducedGuideBoxHeight - borderWidth * 2 + 'px',
           display: 'flex',
@@ -3385,21 +3492,21 @@ class UseBOCR {
         });
       }
       if (bottomUI) {
-        _this25.__setStyle(bottomUI, {
+        _this24.__setStyle(bottomUI, {
           'padding-top': '10px',
           height: (calcOcrClientHeight - guideBoxHeightIncludeBorder) / 2 + 'px',
           display: 'flex',
           'flex-direction': 'column'
         });
       }
-      _this25.__setStyle(video, {
+      _this24.__setStyle(video, {
         width: newVideoWidth + 'px'
       });
-      _this25.__setStyle(video, {
+      _this24.__setStyle(video, {
         height: newVideoHeight + 'px'
       });
       var videoInnerGap = 2; // 미세하게 maskBoxInner보다 guideBox가 작은것 보정
-      _this25.__setStyle(guideBox, {
+      _this24.__setStyle(guideBox, {
         width: reducedGuideBoxWidth - videoInnerGap + 'px',
         height: reducedGuideBoxHeight - videoInnerGap + 'px',
         backgroundColor: 'transparent'
@@ -3420,12 +3527,12 @@ class UseBOCR {
 
       // 수동 촬영 UI 사용
       // firstCalled인 경우 아직 captureUI가 그려지지 않아 무의미
-      if (_this25.__options.useCaptureUI) {
-        _this25.__setStyle(captureUI, {
+      if (_this24.__options.useCaptureUI) {
+        _this24.__setStyle(captureUI, {
           display: ''
         });
-        if (_this25.__uiOrientation === 'portrait' && bottomUI && captureUI) {
-          var calcSumOfHeightBottomUIChildNodes = _this25.__calcSumOfHeightChildNodes(bottomUI);
+        if (_this24.__uiOrientation === 'portrait' && bottomUI && captureUI) {
+          var calcSumOfHeightBottomUIChildNodes = _this24.__calcSumOfHeightChildNodes(bottomUI);
           var calcCaptureButtonHeight = captureButton.querySelector('svg').getAttribute('height');
           calcCaptureButtonHeight = calcCaptureButtonHeight === 0 ? 80 : calcCaptureButtonHeight;
           var captureUIPaddingBottom = bottomUI.clientHeight;
@@ -3434,19 +3541,21 @@ class UseBOCR {
           captureUIPaddingBottom -= calcCaptureButtonHeight;
           var baseline = calcOcrClientHeight - (calcOcrClientHeight / 2 + guideBoxHeightIncludeBorder / 2);
           if (captureUIPaddingBottom > 0 && captureUIPaddingBottom < baseline) {
-            _this25.__setStyle(captureUI, {
+            _this24.__setStyle(captureUI, {
               'padding-right': '',
               'padding-bottom': captureUIPaddingBottom + 'px'
             });
           }
         } else {
-          _this25.__setStyle(captureUI, {
+          _this24.__setStyle(captureUI, {
             'padding-right': '10px',
             'padding-bottom': ''
           });
         }
       }
-      yield _this25.__changeStage(_this25.__inProgressStep, true);
+
+      // Reflowing a live Duo preview must not replay capture and result stages.
+      if (!_this24.__duoCamera) yield _this24.__changeStage(_this24.__inProgressStep, true);
       void 0;
     })();
   }
@@ -3462,27 +3571,41 @@ class UseBOCR {
     this.stopScan();
     this.stopStream();
   }
+  __resolveOnCameraStop(scan, resolve, cleanup) {
+    if (!scan) return false;
+    var onStop = () => {
+      cleanup();
+      scan.onStop = null;
+      Promise.resolve(scan.failure).then(resolve);
+    };
+    if (scan.stopped) {
+      onStop();
+      return true;
+    }
+    scan.onStop = onStop;
+    return false;
+  }
   __loadResources() {
-    var _this26 = this;
+    var _this25 = this;
     return _asyncToGenerator(function* () {
-      var _this26$__OCREngine;
-      var hasUsableEngine = !!((_this26$__OCREngine = _this26.__OCREngine) !== null && _this26$__OCREngine !== void 0 && _this26$__OCREngine.asm);
+      var _this25$__OCREngine;
+      var hasUsableEngine = !!((_this25$__OCREngine = _this25.__OCREngine) !== null && _this25$__OCREngine !== void 0 && _this25$__OCREngine.asm);
       if (hasUsableEngine) {
-        if (_this26.__options.force_wasm_reload) {
+        if (_this25.__options.force_wasm_reload) {
           void 0;
         }
         void 0;
-        _this26.__resourcesLoaded = true;
-        if (_this26.__options.useHybridMode) {
-          _this26.__hybridModeState = 'WASM_LOADED';
+        _this25.__resourcesLoaded = true;
+        if (_this25.__options.useHybridMode) {
+          _this25.__hybridModeState = 'WASM_LOADED';
         }
         return;
       }
 
       // resourcesLoaded만 true이고 실제 엔진이 없는 비정상 상태
-      if (_this26.__resourcesLoaded) {
+      if (_this25.__resourcesLoaded) {
         void 0;
-        _this26.__resourcesLoaded = false;
+        _this25.__resourcesLoaded = false;
       }
 
       // console.log('loadResources() START');
@@ -3491,22 +3614,22 @@ class UseBOCR {
       //   return;
       // }
 
-      _this26.__isSupportSimd = yield simd();
+      _this25.__isSupportSimd = yield simd();
       var envInfo = '';
-      envInfo += "os : ".concat(_this26.__deviceInfo.os, "\n");
-      envInfo += "osSimple : ".concat(_this26.__deviceInfo.osSimple, "\n");
-      envInfo += "isSupportWasm: ".concat(_this26.__isSupportWasm, "\n");
-      envInfo += "simd(wasm-feature-detect) : ".concat(_this26.__isSupportSimd, "\n");
-      if (_this26.__deviceInfo.osSimple === 'IOS' || _this26.__deviceInfo.osSimple === 'MAC') {
-        _this26.__isSupportSimd = false;
+      envInfo += "os : ".concat(_this25.__deviceInfo.os, "\n");
+      envInfo += "osSimple : ".concat(_this25.__deviceInfo.osSimple, "\n");
+      envInfo += "isSupportWasm: ".concat(_this25.__isSupportWasm, "\n");
+      envInfo += "simd(wasm-feature-detect) : ".concat(_this25.__isSupportSimd, "\n");
+      if (_this25.__deviceInfo.osSimple === 'IOS' || _this25.__deviceInfo.osSimple === 'MAC') {
+        _this25.__isSupportSimd = false;
       }
-      envInfo += "isSupportSimd(final) : ".concat(_this26.__isSupportSimd, "\n");
+      envInfo += "isSupportSimd(final) : ".concat(_this25.__isSupportSimd, "\n");
       envInfo += "UserAgent : ".concat(navigator.userAgent, "\n");
       void 0;
-      _this26.__debug(envInfo);
+      _this25.__debug(envInfo);
       window.usebOCREnvInfo = envInfo;
       var sdkSupportEnv = 'quram';
-      if (_this26.__isSupportSimd) {
+      if (_this25.__isSupportSimd) {
         void 0;
         sdkSupportEnv += '_simd';
       } else {
@@ -3516,14 +3639,14 @@ class UseBOCR {
       window.usebOCREnvInfo = envInfo;
       void 0;
       var postfix = '';
-      if (_this26.__options.force_wasm_reload) {
+      if (_this25.__options.force_wasm_reload) {
         // 옵션이 활성화 되면 새로운 WASM 리소스를 요청함.
-        postfix = '?ver=' + _this26.__options.force_wasm_reload_flag;
+        postfix = '?ver=' + _this25.__options.force_wasm_reload_flag;
       }
       var jsFileName = sdkSupportEnv + '.js';
       var wasmFileName = sdkSupportEnv + '.wasm';
       var dataFileName = sdkSupportEnv + '.data';
-      var url = new URL(jsFileName + postfix, _this26.__options.resourceBaseUrl);
+      var url = new URL(jsFileName + postfix, _this25.__options.resourceBaseUrl);
       var text = yield fetchQuramGlueSource(url.href, jsFileName);
       var regex = /(.*) = Module.cwrap/gm;
       var src = text.replace(regex, 'Module.$1 = Module.cwrap');
@@ -3535,8 +3658,8 @@ class UseBOCR {
       src = src.replace(/^\}\)\(\);/m, '\n })\n' + '};');
 
       // wasm
-      src = src.replace(wasmFileName, new URL(wasmFileName + postfix, _this26.__options.resourceBaseUrl).href);
-      src = rewriteWasmDataResourceUrl(src, dataFileName, new URL(dataFileName + postfix, _this26.__options.resourceBaseUrl).href);
+      src = src.replace(wasmFileName, new URL(wasmFileName + postfix, _this25.__options.resourceBaseUrl).href);
+      src = rewriteWasmDataResourceUrl(src, dataFileName, new URL(dataFileName + postfix, _this25.__options.resourceBaseUrl).href);
       src = src.replace('function createWasm', 'async function createWasm');
       src = src.replace('instantiateAsync();', 'await instantiateAsync();');
 
@@ -3546,48 +3669,48 @@ class UseBOCR {
       var initializeOCREngine = loadQuramResource(() => new Function('initializeQuramResources', src)(initializeQuramResources), jsFileName, QURAM_RESOURCE_ERROR_CODE.JS);
 
       // const useLoadResourceTimeout = this.__options.useAutoSwitchToServerMode && this.__options.wasmResourceTimeout > -1;
-      var useLoadResourceTimeout = _this26.__options.useAutoSwitchToServerMode || _this26.__options.useHybridMode && _this26.__options.wasmResourceTimeout > -1;
+      var useLoadResourceTimeout = _this25.__options.useAutoSwitchToServerMode || _this25.__options.useHybridMode && _this25.__options.wasmResourceTimeout > -1;
       if (useLoadResourceTimeout) {
-        _this26.__wasmResourceTimeoutFn = _this26.__wasmResourceTimeoutFn ? _this26.__wasmResourceTimeoutFn : _this26.__wasmResourceTimer();
+        _this25.__wasmResourceTimeoutFn = _this25.__wasmResourceTimeoutFn ? _this25.__wasmResourceTimeoutFn : _this25.__wasmResourceTimer();
       }
       try {
-        _this26.__OCREngine = useLoadResourceTimeout ? yield Promise.race([initializeOCREngine, _this26.__wasmResourceTimeoutFn]) : yield Promise.resolve(initializeOCREngine);
-        _this26.__OCREngine.onRuntimeInitialized = /*#__PURE__*/function () {
-          var _ref14 = _asyncToGenerator(function* (_) {
+        _this25.__OCREngine = useLoadResourceTimeout ? yield Promise.race([initializeOCREngine, _this25.__wasmResourceTimeoutFn]) : yield Promise.resolve(initializeOCREngine);
+        _this25.__OCREngine.onRuntimeInitialized = /*#__PURE__*/function () {
+          var _ref27 = _asyncToGenerator(function* (_) {
             void 0;
           });
-          return function (_x16) {
-            return _ref14.apply(this, arguments);
+          return function (_x15) {
+            return _ref27.apply(this, arguments);
           };
         }();
-        yield _this26.__OCREngine.onRuntimeInitialized();
-        _this26.__clearWasmResourceTimeoutTimer();
-        _this26.__resourcesLoaded = true;
+        yield _this25.__OCREngine.onRuntimeInitialized();
+        _this25.__clearWasmResourceTimeoutTimer();
+        _this25.__resourcesLoaded = true;
 
         // 하이브리드 모드: WASM 로딩 성공
-        if (_this26.__options.useHybridMode) {
-          _this26.__hybridModeState = 'WASM_LOADED';
+        if (_this25.__options.useHybridMode) {
+          _this25.__hybridModeState = 'WASM_LOADED';
           void 0;
         }
         void 0;
       } catch (e) {
         if (e.errorCode === 'SE001') {
           void 0;
-          _this26.__isResourceTimeout = true;
+          _this25.__isResourceTimeout = true;
 
           // 타임아웃 발생 시, 저장된 타이머 Promise와 ID를 초기화해야 함
           // 이렇게 하지 않으면 재귀 호출 시 이미 Reject된 Promise를 다시 사용하여 즉시 에러가 발생함
-          _this26.__wasmResourceTimeoutFn = null;
-          if (_this26.__wasmResourceTimerId) {
-            clearTimeout(_this26.__wasmResourceTimerId);
-            _this26.__wasmResourceTimerId = null;
+          _this25.__wasmResourceTimeoutFn = null;
+          if (_this25.__wasmResourceTimerId) {
+            clearTimeout(_this25.__wasmResourceTimerId);
+            _this25.__wasmResourceTimerId = null;
           }
 
           // 하이브리드 모드: 타임아웃 시 백그라운드 로딩
-          if (_this26.__options.useHybridMode && _this26.__hybridModeState === 'WASM_LOADING') {
+          if (_this25.__options.useHybridMode && _this25.__hybridModeState === 'WASM_LOADING') {
             void 0;
-            _this26.__hybridModeState = 'SERVER_WITH_BACKGROUND_LOADING';
-            _this26.__continueWasmLoadingInBackground(initializeOCREngine);
+            _this25.__hybridModeState = 'SERVER_WITH_BACKGROUND_LOADING';
+            _this25.__continueWasmLoadingInBackground(initializeOCREngine);
 
             // 여기서 return을 하면 startOCR의 catch 블록으로 넘어가지 않으므로
             // 반드시 throw e를 해야 합니다.
@@ -3600,10 +3723,10 @@ class UseBOCR {
     })();
   }
   __loadEncryptResource() {
-    var _this27 = this;
+    var _this26 = this;
     return _asyncToGenerator(function* () {
-      var resourceBaseUrl = _this27.__options.resourceBaseUrl;
-      _this27.__EncryptModule = new AlcheraAES256SDK(resourceBaseUrl);
+      var resourceBaseUrl = _this26.__options.resourceBaseUrl;
+      _this26.__EncryptModule = new AlcheraAES256SDK(resourceBaseUrl);
     })();
   }
 
@@ -3616,26 +3739,21 @@ class UseBOCR {
       return null;
     }
   }
-  __startScanWasmImpl() {
-    var _this28 = this;
+  __startScanWasmImpl(scan, prepare) {
+    var _this27 = this;
     return new Promise((resolve, reject) => {
-      this.__detected = false;
-      this.setIgnoreComplete(false);
-      this.__setupEncryptMode();
-      this.__setupResultKeylist();
-      this.__setupImageMode();
-      this.__blurCaptureButton();
-      this.__address = 0;
-      this.__pageEnd = false;
-      this.__manualOCRRetryCount = 0;
-      this.__ssaRetryCount = 0;
-
-      // 하이브리드 모드: WASM으로 시작하면 무조건 토글 UI 표시
-      if (this.__options.useHybridMode && this.__hybridModeState === 'WASM_LOADED') {
-        this.__showDelayedToggleButton();
-      }
-      var scan = /*#__PURE__*/function () {
-        var _ref15 = _asyncToGenerator(function* () {
+      if (this.__resolveOnCameraStop(scan, resolve, () => this.hideOCRLoadingUI())) return;
+      var finish = complete => {
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        if (scan) scan.onStop = null;
+        this.__closeCamera();
+        complete();
+      };
+      var scanFrame = /*#__PURE__*/function () {
+        var _ref28 = _asyncToGenerator(function* () {
+          if (scan !== null && scan !== void 0 && scan.stopped) return;
+          var camera = _this27.__duoCamera;
+          var frame = camera === null || camera === void 0 ? void 0 : camera.getFrame();
           try {
             var ocrResult = null,
               isDetectedCard = null,
@@ -3646,88 +3764,105 @@ class UseBOCR {
               maskInfo = null;
 
             // await this.__changeStage(IN_PROGRESS.READY);
-            if (!_this28.__OCREngine['asm']) return;
+            if (!_this27.__OCREngine['asm'] || camera && !frame) return;
 
             // TODO : 설정할수 있게 변경  default 값도 제공
-            var [resolution_w, resolution_h] = [_this28.__resolutionWidth, _this28.__resolutionHeight];
-            var {
-              video
-            } = detector.getOCRElements();
+            var _ref29 = [_this27.__resolutionWidth, _this27.__resolutionHeight],
+              resolution_w = _ref29[0],
+              resolution_h = _ref29[1];
+            var _detector$getOCREleme14 = detector.getOCRElements(),
+              video = _detector$getOCREleme14.video;
             if (resolution_w === 0 || resolution_h === 0) return;
-            if (_this28.__detected) {
-              yield _this28.__sleep(100);
+            if (_this27.__detected) {
+              yield _this27.__sleep(100);
               return;
             }
             // console.log('address before ---------', address);
-            if (_this28.__address === 0 && !_this28.__pageEnd && (yield _this28.__isVideoResolutionCompatible(video))) {
-              [_this28.__address, _this28.__destroyScannerCallback] = _this28.__getScannerAddress(_this28.__ocrType);
+            if (_this27.__address === 0 && !_this27.__pageEnd) {
+              var compatible = yield _this27.__isVideoResolutionCompatible(video);
+              if (scan !== null && scan !== void 0 && scan.stopped) return;
+              if (compatible) {
+                var _this27$__getScannerA = _this27.__getScannerAddress(_this27.__ocrType);
+                var _this27$__getScannerA2 = _slicedToArray(_this27$__getScannerA, 2);
+                _this27.__address = _this27$__getScannerA2[0];
+                _this27.__destroyScannerCallback = _this27$__getScannerA2[1];
+              }
             }
-            if (!_this28.__address || _this28.__pageEnd) {
-              yield _this28.__sleep(100);
+            if (!_this27.__address || _this27.__pageEnd) {
+              yield _this27.__sleep(100);
               return;
             }
             // console.log('address after ---------', address);
 
-            if (_this28.__ocrStatus < _this28.OCR_STATUS.OCR_SUCCESS) {
+            if (_this27.__ocrStatus < _this27.OCR_STATUS.OCR_SUCCESS) {
               // OCR 완료 이전 상태
               // card not detected
-              [isDetectedCard, imgData, imgDataUrl] = yield _this28.__isCardboxDetected(_this28.__address, 0);
+              var _yield$_this27$__isCa = yield _this27.__isCardboxDetected(_this27.__address, 0);
+              var _yield$_this27$__isCa2 = _slicedToArray(_yield$_this27$__isCa, 3);
+              isDetectedCard = _yield$_this27$__isCa2[0];
+              imgData = _yield$_this27$__isCa2[1];
+              imgDataUrl = _yield$_this27$__isCa2[2];
+              if (scan !== null && scan !== void 0 && scan.stopped || camera && camera.getFrame() !== frame) return;
               if (!isDetectedCard) {
-                if (_this28.__inProgressStep !== _this28.IN_PROGRESS.READY) {
-                  yield _this28.__changeStage(_this28.IN_PROGRESS.CARD_DETECT_FAILED);
+                if (_this27.__inProgressStep !== _this27.IN_PROGRESS.READY) {
+                  yield _this27.__changeStage(_this27.IN_PROGRESS.CARD_DETECT_FAILED);
+                  if (scan !== null && scan !== void 0 && scan.stopped) return;
                 }
-                if (_this28.__isClickedCaptureButton()) {
-                  yield _this28.__changeStage(_this28.IN_PROGRESS.MANUAL_CAPTURE_FAILED, false, imgDataUrl);
-                  _this28.__blurCaptureButton();
-                  _this28.setIgnoreComplete(false); // 필요한가?
+                if (_this27.__isClickedCaptureButton()) {
+                  yield _this27.__changeStage(_this27.IN_PROGRESS.MANUAL_CAPTURE_FAILED, false, imgDataUrl);
+                  if (scan !== null && scan !== void 0 && scan.stopped) return;
+                  _this27.__blurCaptureButton();
+                  _this27.setIgnoreComplete(false); // 필요한가?
                 }
-
                 return;
               }
 
               // card is detected
-              yield _this28.__changeStage(_this28.IN_PROGRESS.CARD_DETECT_SUCCESS);
-              _this28.__setValidation(_this28.__options.useIDNumberValidation);
+              yield _this27.__changeStage(_this27.IN_PROGRESS.CARD_DETECT_SUCCESS);
+              if (scan !== null && scan !== void 0 && scan.stopped || camera && camera.getFrame() !== frame) return;
+              _this27.__setValidation(_this27.__options.useIDNumberValidation);
 
               // ssa retry 설정이 되어 있으거나, 수동촬영UI를 사용하는 경우, card detect 성공시 이미지 저장
-              _this28.__enqueueDetectedCardQueue(imgData);
-              if (_this28.__isClickedCaptureButton()) {
-                _this28.setIgnoreComplete(true);
-                yield _this28.__changeStage(_this28.IN_PROGRESS.MANUAL_CAPTURE_SUCCESS, false, imgDataUrl);
+              _this27.__enqueueDetectedCardQueue(imgData);
+              if (_this27.__isClickedCaptureButton()) {
+                _this27.setIgnoreComplete(true);
+                yield _this27.__changeStage(_this27.IN_PROGRESS.MANUAL_CAPTURE_SUCCESS, false, imgDataUrl);
+                if (scan !== null && scan !== void 0 && scan.stopped) return;
               }
-              ocrResult = yield _this28.__startRecognition(_this28.__address, _this28.__ocrType, _this28.__ssaMode, _this28.__isClickedCaptureButton(), imgData, imgDataUrl);
+              ocrResult = yield _this27.__startRecognition(_this27.__address, _this27.__ocrType, _this27.__ssaMode, _this27.__isClickedCaptureButton(), imgData, imgDataUrl, scan);
+              if (scan !== null && scan !== void 0 && scan.stopped) return;
 
               // if (this.__isClickedCaptureButton()) {
               //   this.__blurCaptureButton();
               //   this.setIgnoreComplete(false);        // 필요한가?
               // }
             }
-
-            if (_this28.__ocrStatus >= _this28.OCR_STATUS.OCR_SUCCESS) {
+            if (_this27.__ocrStatus >= _this27.OCR_STATUS.OCR_SUCCESS) {
               // ocr 완료 이후 상태
 
               // failure case
               if (ocrResult === false) {
-                throw new OCRError("OCR Status is ".concat(_this28.__ocrStatus, ", but ocrResult is false"), 'WA008'); // prettier-ignore
+                throw new OCRError("OCR Status is ".concat(_this27.__ocrStatus, ", but ocrResult is false"), 'WA008'); // prettier-ignore
               }
 
               // success case
-              _this28.__setStyle(video, {
+              _this27.__setStyle(video, {
                 display: 'none'
               }); // OCR 완료 시점에 camera preview off
 
-              if (_this28.__ssaMode) {
+              if (_this27.__ssaMode) {
                 void 0;
                 // 최초 시도
-                ssaResult = yield _this28.__startTruth(_this28.__ocrType, _this28.__address); // prettier-ignore
+                ssaResult = yield _this27.__startTruth(_this27.__ocrType, _this27.__address, scan);
+                if (scan !== null && scan !== void 0 && scan.stopped) return;
                 if (ssaResult === null) throw new OCRError('SSA MODE is true. but, ssaResult is null', 'WA009'); // prettier-ignore
 
                 ssaResultList.push(ssaResult);
-                if (_this28.__options.ssaMaxRetryCount > 0) {
+                if (_this27.__options.ssaMaxRetryCount > 0) {
                   var retryStartDate = new Date();
-                  var FAKE = _this28.__options.ssaRetryType === 'FAKE';
-                  var REAL = _this28.__options.ssaRetryType === 'REAL';
-                  var ENSEMBLE = _this28.__options.ssaRetryType === 'ENSEMBLE';
+                  var FAKE = _this27.__options.ssaRetryType === 'FAKE';
+                  var REAL = _this27.__options.ssaRetryType === 'REAL';
+                  var ENSEMBLE = _this27.__options.ssaRetryType === 'ENSEMBLE';
                   var isCompleted = false; // 비동기 for 문 때문에 break가 안걸리는 이슈로 넣음
                   var _loop = function* _loop(item) {
                     if (isCompleted) {
@@ -3735,21 +3870,22 @@ class UseBOCR {
                       return "break";
                     }
                     // prettier-ignore
-                    if (_this28.__ssaRetryCount === _this28.__options.ssaMaxRetryCount) {
+                    if (_this27.__ssaRetryCount === _this27.__options.ssaMaxRetryCount) {
                       void 0;
                       return "break";
                     }
                     var execute = /*#__PURE__*/function () {
-                      var _ref16 = _asyncToGenerator(function* () {
-                        _this28.__ssaRetryCount++;
+                      var _ref30 = _asyncToGenerator(function* () {
+                        _this27.__ssaRetryCount++;
                         void 0; // prettier-ignore
-                        ssaResult = yield _this28.__startTruthRetry(_this28.__ocrType, _this28.__address, item); // prettier-ignore
+                        ssaResult = yield _this27.__startTruthRetry(_this27.__ocrType, _this27.__address, item, scan);
+                        if (scan !== null && scan !== void 0 && scan.stopped) return;
                         if (ssaResult === null) throw new OCRError('SSA MODE is true. but, ssaResult is null', 'WA009'); // prettier-ignore
 
                         ssaResultList.push(ssaResult);
                       });
                       return function execute() {
-                        return _ref16.apply(this, arguments);
+                        return _ref30.apply(this, arguments);
                       };
                     }();
                     if (FAKE) {
@@ -3769,10 +3905,14 @@ class UseBOCR {
                     if (ENSEMBLE) {
                       yield execute();
                     }
+                    if (scan !== null && scan !== void 0 && scan.stopped) return {
+                      v: void 0
+                    };
                   };
-                  for (var item of _this28.__detectedCardQueue) {
+                  for (var item of _this27.__detectedCardQueue) {
                     var _ret = yield* _loop(item);
                     if (_ret === "break") break;
+                    if (typeof _ret === "object") return _ret.v;
                   }
                   var retryWorkingTime = new Date() - retryStartDate;
                   void 0; // prettier-ignore
@@ -3780,31 +3920,30 @@ class UseBOCR {
                   void 0;
                 }
               }
-              if (_this28.__options.useMaskInfo) {
-                maskInfo = _this28.__getMaskInfo(_this28.__address);
+              if (_this27.__options.useMaskInfo) {
+                maskInfo = _this27.__getMaskInfo(_this27.__address);
               }
               void 0;
-              var {
-                legacyFormat,
-                newFormat
-              } = usebOCRWASMParser.parseOcrResult(_this28.__ocrType, _this28.__ssaMode, ocrResult, ssaResult, _this28.__ssaRetryCount, ssaResultList, _this28.__options.ssaRetryType, _this28.__options.ssaRetryPivot);
+              var _usebOCRWASMParser$pa = usebOCRWASMParser.parseOcrResult(_this27.__ocrType, _this27.__ssaMode, ocrResult, ssaResult, _this27.__ssaRetryCount, ssaResultList, _this27.__options.ssaRetryType, _this27.__options.ssaRetryPivot),
+                legacyFormat = _usebOCRWASMParser$pa.legacyFormat,
+                newFormat = _usebOCRWASMParser$pa.newFormat;
               var review_result = _objectSpread({
-                ocr_type: _this28.__ocrType
+                ocr_type: _this27.__ocrType
               }, newFormat);
-              if (!_this28.isCreditCard() && !_this28.isBarcode()) {
+              if (!_this27.isCreditCard() && !_this27.isBarcode()) {
                 review_result.maskInfo = maskInfo;
-                review_result.ssa_mode = _this28.__ssaMode;
+                review_result.ssa_mode = _this27.__ssaMode;
               }
-              yield _this28.__compressImages(review_result);
-              if (_this28.__options.useLegacyFormat) {
+              yield _this27.__compressImages(review_result);
+              if (scan !== null && scan !== void 0 && scan.stopped) return;
+              if (_this27.__options.useLegacyFormat) {
                 review_result.ocr_data = legacyFormat;
               }
-              yield _this28.__onSuccessProcess(review_result);
-              _this28.__closeCamera();
-              _this28.__detected = true;
-              resolve();
+              yield _this27.__onSuccessProcess(review_result, scan);
+              finish(resolve);
             }
           } catch (e) {
+            if (scan !== null && scan !== void 0 && scan.stopped) return;
             var errorMessage = 'Card scan error';
             if (e.message) {
               errorMessage += ': ' + e.message;
@@ -3816,47 +3955,67 @@ class UseBOCR {
             //   this.__recovered = true;
             // } else {
             var errorCode = e.errorCode || 'WA001';
-            yield _this28.__onFailureProcess(errorCode, e, errorMessage);
-            _this28.__closeCamera();
-            _this28.__detected = true;
-            reject();
+            yield _this27.__onFailureProcess(errorCode, e, errorMessage, scan);
+            finish(reject);
             // }
           } finally {
-            if (_this28.__recovered) {
-              _this28.__recovered = false;
-              return;
-            }
-            if (!_this28.__detected) {
-              _this28.__requestAnimationFrameId = setTimeout(scan, 1); // 재귀
+            if (!(scan !== null && scan !== void 0 && scan.stopped)) {
+              if (_this27.__recovered) {
+                _this27.__recovered = false;
+                return;
+              }
+              if (!_this27.__detected && (!camera || _this27.__duoCamera === camera)) {
+                _this27.__requestAnimationFrameId = setTimeout(scanFrame, 1); // 재귀
+              }
             }
           }
         });
-        return function scan() {
-          return _ref15.apply(this, arguments);
+        return function scanFrame() {
+          return _ref28.apply(this, arguments);
         };
       }();
-      this.__requestAnimationFrameId = setTimeout(scan, 1); // UI 랜더링 blocking 방지 (setTimeout)
+      prepare().then(() => {
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        this.__detected = false;
+        this.setIgnoreComplete(false);
+        this.__setupEncryptMode();
+        this.__setupResultKeylist();
+        this.__setupImageMode();
+        this.__blurCaptureButton();
+        this.__address = 0;
+        this.__pageEnd = false;
+        this.__manualOCRRetryCount = 0;
+        this.__ssaRetryCount = 0;
+
+        // 하이브리드 모드: WASM으로 시작하면 무조건 토글 UI 표시
+        if (this.__options.useHybridMode && this.__hybridModeState === 'WASM_LOADED') {
+          this.__showDelayedToggleButton();
+        }
+        this.__requestAnimationFrameId = setTimeout(scanFrame, 1); // UI 랜더링 blocking 방지 (setTimeout)
+      }).catch(error => {
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        if (scan) scan.onStop = null;
+        reject(error);
+      });
     });
   }
-
   __compressImages(review_result, constantNumber) {
-    var _this29 = this;
+    var _this28 = this;
     return _asyncToGenerator(function* () {
-      if (_this29.isEncryptMode()) {
+      if (_this28.isEncryptMode()) {
         void 0;
         return;
       }
-      if (_this29.__options.useCompressImage) {
-        var resizeRatio = _this29.__cropImageSizeHeight / _this29.__cropImageSizeWidth;
+      if (_this28.__options.useCompressImage) {
+        var resizeRatio = _this28.__cropImageSizeHeight / _this28.__cropImageSizeWidth;
         var defaultOptions = {
-          maxWidth: _this29.__options.useCompressImageMaxWidth,
-          maxHeight: _this29.__options.useCompressImageMaxWidth * resizeRatio,
-          convertSize: _this29.__options.useCompressImageMaxVolume,
-          targetCompressVolume: _this29.__options.useCompressImageMaxVolume // custom option
+          maxWidth: _this28.__options.useCompressImageMaxWidth,
+          maxHeight: _this28.__options.useCompressImageMaxWidth * resizeRatio,
+          convertSize: _this28.__options.useCompressImageMaxVolume,
+          targetCompressVolume: _this28.__options.useCompressImageMaxVolume // custom option
         };
-
         if (review_result.ocr_origin_image) {
-          review_result.ocr_origin_image = yield _this29.__compressBase64Image(review_result.ocr_origin_image, defaultOptions, constantNumber);
+          review_result.ocr_origin_image = yield _this28.__compressBase64Image(review_result.ocr_origin_image, defaultOptions, constantNumber);
         }
         if (review_result.ocr_masking_image) {
           // masking 이미지는 resize 하면, mask 좌표가 어긋나므로 리사이즈 안하고 압축만 진행
@@ -3864,10 +4023,10 @@ class UseBOCR {
             quality: defaultOptions.quality,
             targetCompressVolume: defaultOptions.targetCompressVolume
           };
-          review_result.ocr_masking_image = yield _this29.__compressBase64Image(review_result.ocr_masking_image, maskingImageOptions, constantNumber);
+          review_result.ocr_masking_image = yield _this28.__compressBase64Image(review_result.ocr_masking_image, maskingImageOptions, constantNumber);
         }
         if (review_result.ocr_face_image) {
-          review_result.ocr_face_image = yield _this29.__compressBase64Image(review_result.ocr_face_image, defaultOptions, constantNumber);
+          review_result.ocr_face_image = yield _this28.__compressBase64Image(review_result.ocr_face_image, defaultOptions, constantNumber);
         }
       }
     })();
@@ -3942,16 +4101,14 @@ class UseBOCR {
     }
     return origin + pathname;
   }
-  __createServerOcrParams(_ref17) {
-    var _this30 = this;
+  __createServerOcrParams(_ref31) {
+    var _this29 = this;
     return _asyncToGenerator(function* () {
-      var {
-        ocrType,
-        ssaMode,
-        encryptMode,
-        fakeMode,
-        imgDataUrl
-      } = _ref17;
+      var ocrType = _ref31.ocrType,
+        ssaMode = _ref31.ssaMode,
+        encryptMode = _ref31.encryptMode,
+        fakeMode = _ref31.fakeMode,
+        imgDataUrl = _ref31.imgDataUrl;
       /**
        * TODO: ServerOCR 방식이 SaaS인지 SDK인지
        * - SaaS이면 quram.useb.co.kr 로 호출
@@ -3961,8 +4118,8 @@ class UseBOCR {
        * - useb token 발급 불필요
        */
 
-      if (_this30.isUsebServerOCR()) {
-        var apiToken = yield _this30.__requestGetAPIToken();
+      if (_this29.isUsebServerOCR()) {
+        var apiToken = yield _this29.__requestGetAPIToken();
         var myHeaders = new Headers();
         myHeaders.append('Authorization', "Bearer ".concat(apiToken));
         var param = _objectSpread(_objectSpread(_objectSpread({
@@ -3984,10 +4141,10 @@ class UseBOCR {
         };
         return requestOptions;
       } else {
-        var _this30$__options$ser, _this30$__options;
+        var _this29$__options$ser, _this29$__options;
         var formData = new FormData();
         formData.append('ocrType', ocrType);
-        formData.append('base64jpg', _this30.__removeMimeType(imgDataUrl));
+        formData.append('base64jpg', _this29.__removeMimeType(imgDataUrl));
         if (encryptMode) {
           formData.append('useEncryptMode', true);
         }
@@ -4001,7 +4158,7 @@ class UseBOCR {
         // formData.append('config', 'no_validation');
 
         // setiings에서 serverOcrConfigs 가져와서 적용
-        var configs = (_this30$__options$ser = (_this30$__options = _this30.__options) === null || _this30$__options === void 0 ? void 0 : _this30$__options.serverOcrConfigs) !== null && _this30$__options$ser !== void 0 ? _this30$__options$ser : [];
+        var configs = (_this29$__options$ser = (_this29$__options = _this29.__options) === null || _this29$__options === void 0 ? void 0 : _this29$__options.serverOcrConfigs) !== null && _this29$__options$ser !== void 0 ? _this29$__options$ser : [];
         configs.forEach(cfg => {
           formData.append('config', cfg);
         });
@@ -4014,164 +4171,183 @@ class UseBOCR {
       }
     })();
   }
-  __requestServerOCR(params) {
-    var _this31 = this;
+  __requestServerOCR(params, signal) {
+    var _this30 = this;
     return _asyncToGenerator(function* () {
-      return new Promise( /*#__PURE__*/function () {
-        var _ref18 = _asyncToGenerator(function* (resolve, reject) {
-          try {
-            var baseUrl = _this31.__getOcrServerBaseUrl(params.ocrType);
-            var requestOptions = yield _this31.__createServerOcrParams(params);
-            yield fetch(baseUrl, requestOptions).then(res => res.json()).then(result => {
-              void 0;
-              resolve(result);
-            });
-          } catch (err) {
-            void 0;
-            reject(err);
-          }
-        });
-        return function (_x17, _x18) {
-          return _ref18.apply(this, arguments);
-        };
-      }());
+      try {
+        var baseUrl = _this30.__getOcrServerBaseUrl(params.ocrType);
+        var requestOptions = yield _this30.__createServerOcrParams(params);
+        if (signal !== null && signal !== void 0 && signal.aborted) return;
+        var response = yield fetch(baseUrl, signal ? _objectSpread(_objectSpread({}, requestOptions), {}, {
+          signal
+        }) : requestOptions);
+        var result = yield response.json();
+        if (signal !== null && signal !== void 0 && signal.aborted) return;
+        void 0;
+        return result;
+      } catch (error) {
+        if (!(signal !== null && signal !== void 0 && signal.aborted)) void 0;
+        throw error;
+      }
     })();
   }
-  __startScanServerImpl() {
-    var _this32 = this;
-    return new Promise( /*#__PURE__*/function () {
-      var _ref19 = _asyncToGenerator(function* (resolve, reject) {
-        var _this32$__captureButt;
-        // TODO: 서버 모드일때 암호화 는 어떻게 ? 지우는게 맞는가? js 레벨로하면 메모리에 남음 서버에서 암호화된값을 내려주는 옵션이 있어야함
-        // this.__setPiiEncrypt(this.__options.useEncryptMode); // ocr result encrypt
-        // TODO: 서버모드일 때 암호화 사용인 경우 base64 image를 useb_aes256.wasm 으로 암호화 (base64 -> encrypted text)
-        // 처리 후 ServerOCR로 전송하기.
-        if (_this32.isEncryptMode()) {
-          yield _this32.__loadEncryptResource();
-        }
-        _this32.__blurCaptureButton();
-
-        // 하이브리드 모드: Server 모드에서도 WASM이 로드되어 있으면 토글 UI 표시
-        if (_this32.__options.useHybridMode && _this32.__hybridModeState === 'WASM_LOADED') {
-          _this32.__showDelayedToggleButton();
-        }
+  __startScanServerImpl(scan) {
+    var _this31 = this;
+    return new Promise(/*#__PURE__*/function () {
+      var _ref32 = _asyncToGenerator(function* (resolve, reject) {
+        var _this31$__duoCamera;
+        var captureButton = _this31.__captureButton;
+        var captureOptions = {
+          once: true,
+          signal: (_this31$__duoCamera = _this31.__duoCamera) === null || _this31$__duoCamera === void 0 ? void 0 : _this31$__duoCamera.signal
+        };
+        var finish = error => {
+          if (scan !== null && scan !== void 0 && scan.stopped) return;
+          if (scan) scan.onStop = null;
+          _this31.__closeCamera();
+          if (error) reject(error);else resolve();
+        };
+        var resetCapture = () => {
+          _this31.__blurCaptureButton();
+          captureButton.addEventListener('click', __onClickCaptureButton, captureOptions);
+        };
         var __onClickCaptureButton = /*#__PURE__*/function () {
-          var _ref20 = _asyncToGenerator(function* () {
+          var _ref33 = _asyncToGenerator(function* () {
+            if (scan !== null && scan !== void 0 && scan.stopped) return;
+            var camera = _this31.__duoCamera;
+            var frame = camera === null || camera === void 0 ? void 0 : camera.getFrame();
             try {
-              var {
-                video
-              } = detector.getOCRElements();
+              if (camera && !frame) {
+                resetCapture();
+                return;
+              }
+              if (camera) _this31.__setStyle(captureButton, {
+                display: 'none'
+              });
+              var _detector$getOCREleme15 = detector.getOCRElements(),
+                video = _detector$getOCREleme15.video;
 
               // 블랙화면 방어: video 스트림 상태 검증
-              var isVideoBlack = yield _this32.__isVideoBlackOrInvalid(video);
+              var isVideoBlack = yield _this31.__isVideoBlackOrInvalid(video);
+              if (scan !== null && scan !== void 0 && scan.stopped) return;
+              if (camera && camera.getFrame() !== frame) {
+                resetCapture();
+                return;
+              }
               if (isVideoBlack) {
-                yield _this32.__onFailureProcess('E403', new Error('Camera stream is invalid or black screen detected'), 'Camera stream is unavailable');
-                _this32.__closeCamera();
-                resolve();
+                yield _this31.__onFailureProcess('E403', new Error('Camera stream is invalid or black screen detected'), 'Camera stream is unavailable', scan);
+                finish();
                 return;
               }
               var ocrResult = null;
               // 캔버스에서 이미지를 가져옴
-              var [, originImageDataUrl] = yield _this32.__options.useFakeImage ? _this32.__cropFakeImageFromVideo() : _this32.__cropImageFromVideo();
-              var imgDataUrl = _this32.isEncryptMode() ? _this32.__encryptBase64(_this32.__removeMimeType(originImageDataUrl)) : originImageDataUrl;
+              var _yield = yield _this31.__options.useFakeImage ? _this31.__cropFakeImageFromVideo() : _this31.__cropImageFromVideo(),
+                _yield2 = _slicedToArray(_yield, 2),
+                originImageDataUrl = _yield2[1];
+              if (scan !== null && scan !== void 0 && scan.stopped) return;
+              if (camera && !originImageDataUrl) {
+                resetCapture();
+                return;
+              }
+              var imgDataUrl = _this31.isEncryptMode() ? _this31.__encryptBase64(_this31.__removeMimeType(originImageDataUrl)) : originImageDataUrl;
               if (1 === true) {
                 // server ocr 실패 (발생 가능성 없음)
               } else {
                 // server ocr 성공
-                yield _this32.__changeStage(_this32.IN_PROGRESS.MANUAL_CAPTURE_SUCCESS, false, imgDataUrl);
-                if (_this32.__options.skipServerModeRequestOCR) {
+                yield _this31.__changeStage(_this31.IN_PROGRESS.MANUAL_CAPTURE_SUCCESS, false, imgDataUrl);
+                if (scan !== null && scan !== void 0 && scan.stopped) return;
+                if (_this31.__options.skipServerModeRequestOCR) {
                   // Server OCR Request를 skip하는 경우 원본이미지만 반환 후 OCR 종료
                   var _review_result = {
-                    ocr_type: _this32.__ocrType,
+                    ocr_type: _this31.__ocrType,
                     ocr_result: null,
                     ocr_origin_image: imgDataUrl
                   };
-                  yield _this32.__onSuccessProcess(_review_result);
-                  _this32.__closeCamera();
-                  resolve();
+                  yield _this31.__onSuccessProcess(_review_result, scan);
+                  finish();
                   return;
                 }
                 try {
                   var params = {
-                    ocrType: _this32.__ocrType,
-                    ssaMode: _this32.__ssaMode,
-                    encryptMode: _this32.isEncryptMode(),
-                    fakeMode: _this32.__options.useFakeImage,
+                    ocrType: _this31.__ocrType,
+                    ssaMode: _this31.__ssaMode,
+                    encryptMode: _this31.isEncryptMode(),
+                    fakeMode: _this31.__options.useFakeImage,
                     imgDataUrl
                   };
-                  ocrResult = yield _this32.__requestServerOCR(params);
+                  ocrResult = yield _this31.__requestServerOCR(params, camera === null || camera === void 0 ? void 0 : camera.signal);
+                  if (scan !== null && scan !== void 0 && scan.stopped) return;
 
                   // failure case
                   if (ocrResult === false) {
-                    yield _this32.__changeStage(_this32.IN_PROGRESS.OCR_FAILED);
+                    yield _this31.__changeStage(_this31.IN_PROGRESS.OCR_FAILED);
                   }
                 } catch (e) {
                   throw new OCRError("An Error occured in request Server OCR", 'SE001');
                 }
+                if (scan !== null && scan !== void 0 && scan.stopped) return;
 
                 // ssa 시도?
 
                 // success case
-                var {
-                  video: _video
-                } = detector.getOCRElements();
-                _this32.__setStyle(_video, {
+                var _detector$getOCREleme16 = detector.getOCRElements(),
+                  _video = _detector$getOCREleme16.video;
+                _this31.__setStyle(_video, {
                   display: 'none'
                 }); // OCR 완료 시점에 camera preview off
 
-                _this32.__debug("ocrServerPreprocessor result(before) : ", {
+                _this31.__debug("ocrServerPreprocessor result(before) : ", {
                   ocrResult
                 });
                 try {
-                  ocrResult = _this32.__serverOCRPreprocessor(_.cloneDeep(ocrResult));
+                  ocrResult = _this31.__serverOCRPreprocessor(_.cloneDeep(ocrResult));
                 } catch (e) {
                   throw new OCRError("An Error occured in Server OCR Preprocessor", 'SE003');
                 }
-                _this32.__debug("ocrServerPreprocessor result(after) : ", {
+                _this31.__debug("ocrServerPreprocessor result(after) : ", {
                   ocrResult
                 });
                 var parsedOcrResult;
                 try {
-                  parsedOcrResult = usebOCRAPIParser.parseOcrResult(_this32.__ocrType, _this32.__ssaMode, ocrResult, _this32.__options.ocrServerParseKeyList);
+                  parsedOcrResult = usebOCRAPIParser.parseOcrResult(_this31.__ocrType, _this31.__ssaMode, ocrResult, _this31.__options.ocrServerParseKeyList);
                 } catch (e) {
                   throw new OCRError("An Error occured in Server OCR Parser", 'SE002');
                 }
-                var {
-                  legacyFormat,
-                  newFormat,
-                  base64ImageResult,
-                  maskInfo
-                } = parsedOcrResult;
+                var _parsedOcrResult = parsedOcrResult,
+                  legacyFormat = _parsedOcrResult.legacyFormat,
+                  newFormat = _parsedOcrResult.newFormat,
+                  base64ImageResult = _parsedOcrResult.base64ImageResult,
+                  maskInfo = _parsedOcrResult.maskInfo;
                 var review_result = {
-                  ocr_type: _this32.__ocrType,
+                  ocr_type: _this31.__ocrType,
                   ocr_result: newFormat,
                   ocr_origin_image: imgDataUrl,
                   ocr_masking_image: base64ImageResult === null || base64ImageResult === void 0 ? void 0 : base64ImageResult.ocr_masking_image,
                   ocr_face_image: base64ImageResult === null || base64ImageResult === void 0 ? void 0 : base64ImageResult.ocr_face_image
                 };
-                if (!_this32.isCreditCard() && !_this32.isBarcode()) {
+                if (!_this31.isCreditCard() && !_this31.isBarcode()) {
                   review_result.maskInfo = maskInfo;
-                  review_result.ssa_mode = _this32.__ssaMode;
+                  review_result.ssa_mode = _this31.__ssaMode;
                 }
-                if (_this32.__debugMode) {
+                if (_this31.__debugMode) {
                   review_result.ocr_api_response = ocrResult;
                 }
                 try {
-                  yield _this32.__compressImages(review_result, 0.0);
+                  yield _this31.__compressImages(review_result, 0.0);
                 } catch (e) {
                   throw new OCRError("An Error occured in compressImages", 'SE004');
                 }
+                if (scan !== null && scan !== void 0 && scan.stopped) return;
 
                 // TODO: 서버 모드일때 암호화 는 어떻게 ? 지우는게 맞는가? js 레벨로하면 메모리에 남음 서버에서 암호화된값을 내려주는 옵션이 있어야함
                 // this.encryptResult(review_result);
 
-                if (_this32.__options.useLegacyFormat) {
+                if (_this31.__options.useLegacyFormat) {
                   review_result.ocr_data = legacyFormat;
                 }
                 if (ocrResult.complete === true) {
-                  yield _this32.__onSuccessProcess(review_result);
-                  _this32.__closeCamera();
-                  resolve();
+                  yield _this31.__onSuccessProcess(review_result, scan);
+                  finish();
                 } else {
                   var _ocrResult3;
                   var resultCode = 'SF001';
@@ -4182,47 +4358,64 @@ class UseBOCR {
                     message: resultMessage,
                     stack: resultDetail
                   };
-                  yield _this32.__onFailureProcess(resultCode, resultDetail, resultMessage); // QURAM Server OCR 에러
-
-                  _this32.__closeCamera();
-                  reject(error);
+                  yield _this31.__onFailureProcess(resultCode, resultDetail, resultMessage, scan); // QURAM Server OCR 에러
+                  finish(error);
                 }
               }
             } catch (e) {
+              if (scan !== null && scan !== void 0 && scan.stopped) return;
               var errorMessage = 'Server OCR Error';
               if (e.message) {
                 errorMessage += ': ' + e.message;
               }
               void 0;
               var errorCode = e.errorCode || 'SE001';
-              yield _this32.__onFailureProcess(errorCode, e, errorMessage); // QURAM Server OCR 에러
-              _this32.__closeCamera();
-              reject(e);
+              yield _this31.__onFailureProcess(errorCode, e, errorMessage, scan); // QURAM Server OCR 에러
+              finish(e);
             }
           });
           return function __onClickCaptureButton() {
-            return _ref20.apply(this, arguments);
+            return _ref33.apply(this, arguments);
           };
         }();
-        (_this32$__captureButt = _this32.__captureButton) === null || _this32$__captureButt === void 0 ? void 0 : _this32$__captureButt.addEventListener('click', __onClickCaptureButton, {
-          once: true
-        });
+        var removeCaptureListener = () => {
+          captureButton === null || captureButton === void 0 ? void 0 : captureButton.removeEventListener('click', __onClickCaptureButton);
+        };
+        if (_this31.__resolveOnCameraStop(scan, resolve, removeCaptureListener)) return;
+
+        // 서버 모드에서는 촬영 이미지를 전송하기 전에 JS 암호화 모듈을 로드한다.
+        if (_this31.isEncryptMode()) {
+          try {
+            yield _this31.__loadEncryptResource();
+          } catch (error) {
+            finish(error);
+            return;
+          }
+        }
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        _this31.__blurCaptureButton();
+
+        // 하이브리드 모드: Server 모드에서도 WASM이 로드되어 있으면 토글 UI 표시
+        if (_this31.__options.useHybridMode && _this31.__hybridModeState === 'WASM_LOADED') {
+          _this31.__showDelayedToggleButton();
+        }
+        captureButton === null || captureButton === void 0 ? void 0 : captureButton.addEventListener('click', __onClickCaptureButton, captureOptions);
       });
-      return function (_x19, _x20) {
-        return _ref19.apply(this, arguments);
+      return function (_x16, _x17) {
+        return _ref32.apply(this, arguments);
       };
     }());
   }
   __isVideoBlackOrInvalid(video) {
-    var _this33 = this;
+    var _this32 = this;
     return _asyncToGenerator(function* () {
       try {
         // 스트림 자체가 없거나 종료된 경우
-        if (!_this33.__stream || !_this33.__stream.active) {
+        if (!_this32.__stream || !_this32.__stream.active) {
           void 0;
           return true;
         }
-        var tracks = _this33.__stream.getVideoTracks();
+        var tracks = _this32.__stream.getVideoTracks();
         // if (!tracks.length || tracks[0].readyState !== 'live') return true;
         if (!tracks.length || tracks[0].readyState !== 'live') {
           void 0;
@@ -4263,16 +4456,17 @@ class UseBOCR {
       void 0; // should be removed
     }
   }
-
-  __onSuccessProcess(review_result) {
-    var _this34 = this;
+  __onSuccessProcess(review_result, scan) {
+    var _this33 = this;
     return _asyncToGenerator(function* () {
+      var onSuccess = _this33.__onSuccess;
       // 인식 성공 스캔 루프 종료
       if (review_result.ssa_mode) {
-        yield _this34.__changeStage(_this34.IN_PROGRESS.OCR_SUCCESS_WITH_SSA);
+        yield _this33.__changeStage(_this33.IN_PROGRESS.OCR_SUCCESS_WITH_SSA);
       } else {
-        yield _this34.__changeStage(_this34.IN_PROGRESS.OCR_SUCCESS);
+        yield _this33.__changeStage(_this33.IN_PROGRESS.OCR_SUCCESS);
       }
+      if (scan !== null && scan !== void 0 && scan.stopped || _this33.__onSuccess !== onSuccess) return;
       var result = {
         api_response: {
           result_code: 'N100',
@@ -4281,19 +4475,21 @@ class UseBOCR {
         result: 'success',
         review_result: review_result
       };
-      if (_this34.__onSuccess) {
-        _this34.__onSuccess(result);
-        _this34.__onSuccess = null;
+      if (onSuccess) {
+        _this33.__onSuccess = null;
+        onSuccess(result);
       } else {
         void 0;
       }
     })();
   }
-  __onFailureProcess(resultCode, e, errorMessage) {
-    var _this35 = this;
+  __onFailureProcess(resultCode, e, errorMessage, scan) {
+    var _this34 = this;
     return _asyncToGenerator(function* () {
       var _e$name;
-      yield _this35.__changeStage(_this35.IN_PROGRESS.OCR_FAILED);
+      var onFailure = _this34.__onFailure;
+      yield _this34.__changeStage(_this34.IN_PROGRESS.OCR_FAILED);
+      if (scan !== null && scan !== void 0 && scan.stopped || _this34.__onFailure !== onFailure) return;
       var errorDetail = '';
       // if (e?.toString()) errorDetail += e.toString() + '\n';
       // if (e?.stack) errorDetail += e.stack + '\n';
@@ -4309,39 +4505,39 @@ class UseBOCR {
         },
         result: 'failed',
         review_result: {
-          ocr_type: _this35.__ocrType,
-          ocr_mode: _this35.__isSwitchToServerMode ? 'server' : 'wasm',
+          ocr_type: _this34.__ocrType,
+          ocr_mode: _this34.__isSwitchToServerMode ? 'server' : 'wasm',
           error_name: (_e$name = e === null || e === void 0 ? void 0 : e.name) !== null && _e$name !== void 0 ? _e$name : null,
           error_detail: errorDetail
         }
       };
-      if (_this35.__onFailure) {
-        _this35.__onFailure(result);
-        _this35.__onFailure = null;
+      if (onFailure) {
+        _this34.__onFailure = null;
+        onFailure(result);
       } else {
         void 0;
       }
     })();
   }
   __preloadingWasm() {
-    var _this36 = this;
+    var _this35 = this;
     return _asyncToGenerator(function* () {
-      if (_this36.isPreloaded()) {
+      if (_this35.isPreloaded()) {
         void 0;
       } else {
         try {
           void 0;
-          _this36.showOCRLoadingUI();
-          _this36.__preloadingStatus = _this36.PRELOADING_STATUS.STARTED;
-          yield _this36.__loadResources();
-          _this36.__preloadingStatus = _this36.PRELOADING_STATUS.DONE;
-          _this36.__preloaded = true;
-          _this36.hideOCRLoadingUI();
+          _this35.showOCRLoadingUI();
+          _this35.__preloadingStatus = _this35.PRELOADING_STATUS.STARTED;
+          yield _this35.__loadResources();
+          _this35.__preloadingStatus = _this35.PRELOADING_STATUS.DONE;
+          _this35.__preloaded = true;
+          _this35.hideOCRLoadingUI();
           void 0;
         } catch (e) {
-          _this36.hideOCRLoadingUI();
-          _this36.__restoreResourceInitialize();
-          if (e.errorCode === 'SE001' && _this36.__options.useHybridMode) {
+          _this35.hideOCRLoadingUI();
+          _this35.__restoreResourceInitialize();
+          if (e.errorCode === 'SE001' && _this35.__options.useHybridMode) {
             void 0;
           }
           throw e;
@@ -4514,84 +4710,97 @@ class UseBOCR {
   }
   __getImageBase64(address, maskMode, imgMode) {
     var _arguments5 = arguments,
-      _this37 = this;
+      _this36 = this;
     return _asyncToGenerator(function* () {
       var imgType = _arguments5.length > 3 && _arguments5[3] !== undefined ? _arguments5[3] : 'card';
       try {
         if (imgType === 'card') {
-          _this37.__OCREngine.encodeJpgDetectedFrameImage(address, maskMode, imgMode);
+          _this36.__OCREngine.encodeJpgDetectedFrameImage(address, maskMode, imgMode);
         } else if (imgType === 'face') {
-          _this37.__OCREngine.encodeJpgDetectedPhotoImage(address);
+          _this36.__OCREngine.encodeJpgDetectedPhotoImage(address);
         }
-        var jpgSize = _this37.__OCREngine.getEncodedJpgSize();
-        var jpgPointer = _this37.__OCREngine.getEncodedJpgBuffer();
-        var resultView = new Uint8Array(_this37.__OCREngine.HEAP8.buffer, jpgPointer, jpgSize);
+        var jpgSize = _this36.__OCREngine.getEncodedJpgSize();
+        var jpgPointer = _this36.__OCREngine.getEncodedJpgBuffer();
+        var resultView = new Uint8Array(_this36.__OCREngine.HEAP8.buffer, jpgPointer, jpgSize);
         var result = new Uint8Array(resultView);
         var blob = new Blob([result], {
           type: 'image/jpeg'
         });
-        return yield _this37.__blobToBase64(blob);
+        return yield _this36.__blobToBase64(blob);
       } catch (e) {
         void 0;
         throw new OCRError(e, 'WA010');
       } finally {
-        _this37.__OCREngine.destroyEncodedJpg();
+        _this36.__OCREngine.destroyEncodedJpg();
       }
     })();
   }
   // TODO : credit card 에서 사용중이어서 삭제 불가 (wasm 레벨로 변경될 경우 삭제 가능) -- END
 
-  __startScanWasm() {
-    var _this38 = this;
+  __startScanWasm(scan) {
+    var _this37 = this;
     return _asyncToGenerator(function* () {
-      _this38.__debug('wasm_mode');
-      yield _this38.cleanup();
-
-      // useRequestCameraBeforeModuleLoad 기능 사용 시 preloadingUI 표현
-      if (_this38.__options.useRequestCameraBeforeModuleLoad) {
-        _this38.showOCRLoadingUI();
-        yield _this38.preloading();
-        _this38.hideOCRLoadingUI();
-      } else {
-        yield _this38.preloading();
-      }
-      yield _this38.__startScanWasmImpl();
+      _this37.__debug('wasm_mode');
+      yield _this37.__startScanWasmImpl(scan, /*#__PURE__*/_asyncToGenerator(function* () {
+        yield _this37.cleanup();
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        var showLoading = _this37.__options.useRequestCameraBeforeModuleLoad;
+        if (showLoading) _this37.showOCRLoadingUI();
+        yield _this37.preloading();
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        if (showLoading) _this37.hideOCRLoadingUI();
+      }));
       void 0;
     })();
   }
-  __startScanServer() {
-    var _this39 = this;
+  __startScanServer(scan) {
+    var _this38 = this;
     return _asyncToGenerator(function* () {
-      _this39.__debug('server_mode');
-      if (!!_this39.getOCREngine()) yield _this39.cleanup();
-      _this39.__options.useCaptureUI = true;
-      yield _this39.__startScanServerImpl();
+      _this38.__debug('server_mode');
+      if (!!_this38.getOCREngine()) yield _this38.cleanup();
+      _this38.__options.useCaptureUI = true;
+      yield _this38.__startScanServerImpl(scan);
       void 0;
     })();
   }
   __recoveryScan() {
-    var _this40 = this;
+    var _this39 = this;
     return _asyncToGenerator(function* () {
       void 0;
-      _this40.__resourcesLoaded = false;
-      _this40.stopScan();
-      yield _this40.__startScanWasm();
+      _this39.__resourcesLoaded = false;
+      _this39.stopScan();
+      yield _this39.__startScanWasm(_this39.__cameraScan);
     })();
   }
   stopScan() {
     this.__detected = true; // switch to server일때 기존 WASM loop 강제종료
-    var {
-      canvas
-    } = detector.getOCRElements();
-    if (canvas) {
-      var canvasContext = canvas.getContext('2d', {
+    var _detector$getOCREleme17 = detector.getOCRElements(),
+      canvas = _detector$getOCREleme17.canvas,
+      rotationCanvas = _detector$getOCREleme17.rotationCanvas;
+    for (var surface of [canvas, rotationCanvas]) {
+      if (!surface) continue;
+      var context = surface.getContext('2d', {
         willReadFrequently: true
       });
-      canvasContext.clearRect(0, 0, canvas.width, canvas.height);
+      context === null || context === void 0 ? void 0 : context.clearRect(0, 0, surface.width, surface.height);
     }
   }
   stopStream() {
     clearTimeout(this.__requestAnimationFrameId);
+    if (this.__duoCamera) {
+      if (this.__cameraScan) {
+        var _this$__cameraScan$on, _this$__cameraScan;
+        this.__cameraScan.stopped = true;
+        (_this$__cameraScan$on = (_this$__cameraScan = this.__cameraScan).onStop) === null || _this$__cameraScan$on === void 0 ? void 0 : _this$__cameraScan$on.call(_this$__cameraScan);
+      }
+      this.__duoCamera.stop();
+      this.__duoCamera = null;
+      this.__camSetComplete = false;
+      this.__isRotated90or270 = false;
+      this.__detectedCardQueue = [];
+      clearTimeout(this.__throttlingResizeTimer);
+      this.__throttlingResizeTimer = null;
+    }
     if (this.__stream) {
       this.__stream.stop && this.__stream.stop();
       var tracks = this.__stream.getTracks && this.__stream.getTracks();
@@ -4603,24 +4812,22 @@ class UseBOCR {
     }
 
     // video 엘리먼트의 GPU 텍스처 해제
-    var {
-      video
-    } = detector.getOCRElements();
+    var _detector$getOCREleme18 = detector.getOCRElements(),
+      video = _detector$getOCREleme18.video;
     if (video) {
       video.srcObject = null;
       video.removeAttribute('src');
       video.load(); // 디코더/텍스처 버퍼 강제 해제
     }
   }
-
   __wasmResourceTimer() {
-    var _this41 = this;
+    var _this40 = this;
     return _asyncToGenerator(function* () {
       return new Promise((_, reject) => {
-        var useLoadResourceTimeout = _this41.__options.useAutoSwitchToServerMode && _this41.__options.wasmResourceTimeout > -1 || _this41.__options.useHybridMode && _this41.__options.wasmResourceTimeout > -1;
-        var wasmResourceTimeout = useLoadResourceTimeout ? _this41.__options.wasmResourceTimeout : _this41.__maxWasmResourceTimeout;
-        if (!_this41.__wasmResourceTimerId) {
-          _this41.__wasmResourceTimerId = setTimeout(() => {
+        var useLoadResourceTimeout = _this40.__options.useAutoSwitchToServerMode && _this40.__options.wasmResourceTimeout > -1 || _this40.__options.useHybridMode && _this40.__options.wasmResourceTimeout > -1;
+        var wasmResourceTimeout = useLoadResourceTimeout ? _this40.__options.wasmResourceTimeout : _this40.__maxWasmResourceTimeout;
+        if (!_this40.__wasmResourceTimerId) {
+          _this40.__wasmResourceTimerId = setTimeout(() => {
             reject(new OCRError('[Network Error] Load to WASM Resource failed with timeout', 'SE001'));
           }, wasmResourceTimeout);
         }
@@ -4630,14 +4837,14 @@ class UseBOCR {
 
   /** 메모리 allocation free 함수 */
   cleanup() {
-    var _this42 = this;
+    var _this41 = this;
     return _asyncToGenerator(function* () {
-      _this42.__destroyScannerAddress();
-      _this42.__destroyEncryptedScanResult();
-      _this42.__destroyBuffer();
-      _this42.__destroyPrevImage();
-      _this42.__destroyStringOnWasmHeap();
-      _this42.__detectedCardQueue = [];
+      _this41.__destroyScannerAddress();
+      _this41.__destroyEncryptedScanResult();
+      _this41.__destroyBuffer();
+      _this41.__destroyPrevImage();
+      _this41.__destroyStringOnWasmHeap();
+      _this41.__detectedCardQueue = [];
     })();
   }
   restoreInitialize() {
@@ -4673,29 +4880,32 @@ class UseBOCR {
     }
   }
   get version() {
-    return 'v1.40.10';
+    return 'v1.40.11';
   }
 
   // 기존 동작: 모듈 로드 후 카메라 권한 요청
-  __startScanWasmWithCamera() {
-    var _this43 = this;
+  __startScanWasmWithCamera(scan) {
+    var _this42 = this;
     return _asyncToGenerator(function* () {
-      _this43.__debug('wasm_mode');
-      yield _this43.cleanup();
-      yield _this43.preloading();
-      yield _this43.__proceedCameraPermission();
-      yield _this43.__startScanWasmImpl();
+      _this42.__debug('wasm_mode');
+      yield _this42.__startScanWasmImpl(scan, /*#__PURE__*/_asyncToGenerator(function* () {
+        yield _this42.cleanup();
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        yield _this42.preloading();
+        if (scan !== null && scan !== void 0 && scan.stopped) return;
+        yield _this42.__proceedCameraPermission();
+      }));
       void 0;
     })();
   }
-  __startScanServerWithCamera() {
-    var _this44 = this;
+  __startScanServerWithCamera(scan) {
+    var _this43 = this;
     return _asyncToGenerator(function* () {
-      _this44.__debug('server_mode');
-      if (!!_this44.getOCREngine()) yield _this44.cleanup();
-      _this44.__options.useCaptureUI = true;
-      yield _this44.__proceedCameraPermission();
-      yield _this44.__startScanServerImpl();
+      _this43.__debug('server_mode');
+      if (!!_this43.getOCREngine()) yield _this43.cleanup();
+      _this43.__options.useCaptureUI = true;
+      yield _this43.__proceedCameraPermission();
+      yield _this43.__startScanServerImpl(scan);
       void 0;
     })();
   }

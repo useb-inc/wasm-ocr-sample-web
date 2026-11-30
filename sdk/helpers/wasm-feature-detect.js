@@ -1,5 +1,5 @@
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 /* eslint-disable */
 export var bigInt = () => function () {
     var _ref = _asyncToGenerator(function* (e) {
@@ -78,15 +78,15 @@ export var bigInt = () => function () {
     };
   }(),
   tailCall = /*#__PURE__*/function () {
-    var _ref10 = _asyncToGenerator(function* () {
+    var _ref0 = _asyncToGenerator(function* () {
       return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 6, 1, 4, 0, 18, 0, 11]));
     });
     return function tailCall() {
-      return _ref10.apply(this, arguments);
+      return _ref0.apply(this, arguments);
     };
   }(),
   threads = () => function () {
-    var _ref11 = _asyncToGenerator(function* (e) {
+    var _ref1 = _asyncToGenerator(function* (e) {
       try {
         return 'undefined' != typeof MessageChannel && new MessageChannel().port1.postMessage(new SharedArrayBuffer(1)), WebAssembly.validate(e);
       } catch (e) {
@@ -94,7 +94,7 @@ export var bigInt = () => function () {
       }
     });
     return function (_x2) {
-      return _ref11.apply(this, arguments);
+      return _ref1.apply(this, arguments);
     };
   }()(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 5, 4, 1, 3, 1, 1, 10, 11, 1, 9, 0, 65, 0, 254, 16, 2, 0, 26, 11])),
   isSupportWasm = () => {
@@ -109,7 +109,7 @@ export var bigInt = () => function () {
     return false;
   },
   measure = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(function* () {
+    var _ref10 = _asyncToGenerator(function* () {
       var TRY_COUNT = 5;
       var SLEEP = 100;
       var durationSum = 0;
@@ -165,6 +165,6 @@ export var bigInt = () => function () {
       return [latencyPer100ms, measureReport];
     });
     return function measure() {
-      return _ref12.apply(this, arguments);
+      return _ref10.apply(this, arguments);
     };
   }();

@@ -1,6 +1,6 @@
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return typeof key === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != typeof t || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
 /* eslint-disable */
 
 /* global-module */
@@ -11,7 +11,6 @@ class ObjectUtil {
         if (source[key] instanceof Object) Object.assign(source[key], this.objectDeepMerge(target[key], source[key]) // 재귀
         );
       }
-
       Object.assign(target || {}, source);
       return target;
     });
@@ -45,7 +44,6 @@ class ObjectUtil {
       return this.getObjectValueWithDot(obj[tmpKey], tmpKey2); // 재귀
     }
   }
-
   makeObjectWithDot(obj, key, value) {
     var mainKey = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : null;
     var tmpKey = key.split('.')[0];
@@ -60,5 +58,4 @@ class ObjectUtil {
     return this.makeObjectWithDot(obj[tmpKey], tmpKey2, value, tmpKey); // 재귀
   }
 }
-
 export default new ObjectUtil();

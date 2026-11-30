@@ -1,4 +1,4 @@
-import UseBOCR from './ocr.js?ver=v1.40.10';
+import UseBOCR from './ocr.js?ver=v1.40.11';
 
 const ocr = new UseBOCR();
 let targetOrigin = null;
