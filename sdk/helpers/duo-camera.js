@@ -2,13 +2,25 @@ function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 var DUO_SCREEN_SHORT_SIDE = 466;
 var DUO_SCREEN_LONG_SIDE = 678;
+var REDUCED_SAFARI_SCREEN_SHORT_SIDE = 414;
+var REDUCED_SAFARI_SCREEN_LONG_SIDE = 896;
 var FRAME_RESIZE_TIMEOUT_MS = 1000;
+function hasScreenSize(screen, shortSide, longSide) {
+  return Math.min(screen.width, screen.height) === shortSide && Math.max(screen.width, screen.height) === longSide;
+}
 export function isDuoRearCamera(view, track) {
   var _track$getSettings;
   var screen = view.screen,
     devicePixelRatio = view.devicePixelRatio,
     navigator = view.navigator;
-  return (track === null || track === void 0 ? void 0 : (_track$getSettings = track.getSettings) === null || _track$getSettings === void 0 ? void 0 : _track$getSettings.call(track).facingMode) === 'environment' && navigator.userAgent.includes('(iPhone;') && screen.orientation != null && Math.min(screen.width, screen.height) === DUO_SCREEN_SHORT_SIDE && Math.max(screen.width, screen.height) === DUO_SCREEN_LONG_SIDE && devicePixelRatio === 3;
+  var userAgent = navigator.userAgent;
+  if ((track === null || track === void 0 ? void 0 : (_track$getSettings = track.getSettings) === null || _track$getSettings === void 0 ? void 0 : _track$getSettings.call(track).facingMode) !== 'environment' || !userAgent.includes('(iPhone;') || screen.orientation == null || devicePixelRatio !== 3) {
+    return false;
+  }
+  if (hasScreenSize(screen, DUO_SCREEN_SHORT_SIDE, DUO_SCREEN_LONG_SIDE)) return true;
+
+  // Safari can mask the screen size. Match a known Duo viewport before observing the stream.
+  return userAgent.includes('Version/') && userAgent.includes('Safari/') && getDisplayPose(screen, getViewport(view)) !== 'other';
 }
 function getViewport(view) {
   try {
@@ -20,6 +32,37 @@ function getViewport(view) {
   }
   return view;
 }
+function getSafariDisplayPose(screen, viewport, portraitScreen, landscapeScreen, angle) {
+  var topLevel = viewport === viewport.top;
+  var width = viewport.innerWidth,
+    height = viewport.innerHeight,
+    viewportScreen = viewport.screen;
+  var reducedScreen = hasScreenSize(screen, REDUCED_SAFARI_SCREEN_SHORT_SIDE, REDUCED_SAFARI_SCREEN_LONG_SIDE);
+  var matchesTopLevelViewport = topLevel && (viewportScreen === null || viewportScreen === void 0 ? void 0 : viewportScreen.width) === width && (viewportScreen === null || viewportScreen === void 0 ? void 0 : viewportScreen.height) === height;
+
+  // With the reduced screen signature, a viewport-filling iframe can supply the full-display dimensions.
+  if (!reducedScreen && !matchesTopLevelViewport) return 'other';
+  if (width === 951 && height > DUO_SCREEN_SHORT_SIDE && height <= 620) {
+    return landscapeScreen ? 'inner-landscape' : 'changing';
+  }
+  if (width === 669 && height >= width && height <= 902) {
+    return portraitScreen ? 'inner-portrait' : 'changing';
+  }
+
+  // The top-level protected split view reported 192px before settling at 385px.
+  if (topLevel && reducedScreen && landscapeScreen && angle === 270 && (width === 192 || width === 385) && height >= width * 1.4 && height <= width * 1.6) {
+    return 'inner-landscape';
+  }
+
+  // Recognize the cover viewports so the same stream can follow a later unfold.
+  if (width === 159 && height === 242 || width === 382 && height >= 580 && height <= 618) {
+    return portraitScreen ? 'outer-portrait' : 'changing';
+  }
+  if (width === 364 && height === 226 || width === 594 && height >= 368 && height <= 406) {
+    return landscapeScreen ? 'outer-landscape' : 'changing';
+  }
+  return 'other';
+}
 function getDisplayPose(screen, viewport) {
   var width = viewport.innerWidth,
     height = viewport.innerHeight;
@@ -27,8 +70,11 @@ function getDisplayPose(screen, viewport) {
   var _screen$orientation = screen.orientation,
     angle = _screen$orientation.angle,
     type = _screen$orientation.type;
-  var portraitScreen = type === 'portrait-primary' && angle === 0;
-  var landscapeScreen = type === 'landscape-secondary' && angle === 270;
+  var portraitScreen = type === 'portrait-primary' && angle === 0 || type === 'portrait-secondary' && angle === 180;
+  var landscapeScreen = type === 'landscape-primary' && angle === 90 || type === 'landscape-secondary' && angle === 270;
+  if (!hasScreenSize(screen, DUO_SCREEN_SHORT_SIDE, DUO_SCREEN_LONG_SIDE)) {
+    return getSafariDisplayPose(screen, viewport, portraitScreen, landscapeScreen, angle);
+  }
   var portraitViewport = width <= height;
   // A narrow Safari window can have a portrait viewport on the landscape inner display.
   var narrowBrowserWindow = viewport === viewport.top && portraitViewport && shortSide > 0;
@@ -70,6 +116,7 @@ export function observeDuoCamera(_ref) {
   var signal = controller.signal;
   var pointerEvents = (_captureButton$style$ = captureButton === null || captureButton === void 0 ? void 0 : captureButton.style.pointerEvents) !== null && _captureButton$style$ !== void 0 ? _captureButton$style$ : '';
   var pose;
+  var lastScreenAngle;
   var frame = null;
   var pending = null;
   var cancelFrame;
@@ -142,8 +189,9 @@ export function observeDuoCamera(_ref) {
     var _frame, _pending;
     if (signal.aborted) return;
     var layout = readLayout();
-    if (layout.display !== pose) {
+    if (layout.display !== pose || layout.screenAngle !== lastScreenAngle) {
       pose = layout.display;
+      lastScreenAngle = layout.screenAngle;
       clearResizeTimer();
       resizeTimedOut = false;
     }
@@ -154,7 +202,8 @@ export function observeDuoCamera(_ref) {
 
     // Safari can update the display and the track before delivering the new-sized frame.
     var portraitDisplay = pose === 'outer-portrait' || pose === 'inner-portrait';
-    var sizeMismatch = pose === 'inner-landscape' && layout.width < layout.height || portraitDisplay && layout.width > layout.height;
+    var landscapeDisplay = pose === 'outer-landscape' || pose === 'inner-landscape';
+    var sizeMismatch = landscapeDisplay && layout.width < layout.height || portraitDisplay && layout.width > layout.height;
     if ((pose === 'changing' || sizeMismatch) && !resizeTimedOut) {
       invalidate();
       if (resizeTimer === undefined) {

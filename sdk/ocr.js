@@ -13,12 +13,12 @@ function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 /* eslint-disable */
 /* global-module */
-import detector from './helpers/detector.js?ver=v1.40.11';
-import { isDuoRearCamera, observeDuoCamera } from './helpers/duo-camera.js?ver=v1.40.11';
-import usebOCRWASMParser from './helpers/useb-ocr-wasm-parser.js?ver=v1.40.11';
-import usebOCRAPIParser from './helpers/useb-ocr-api-parser.js?ver=v1.40.11';
-import { isSupportWasm, measure, simd } from './helpers/wasm-feature-detect.js?ver=v1.40.11';
-import ImageUtil from './helpers/image-util.js?ver=v1.40.11';
+import detector from './helpers/detector.js?ver=v1.40.12';
+import { isDuoRearCamera, observeDuoCamera } from './helpers/duo-camera.js?ver=v1.40.12';
+import usebOCRWASMParser from './helpers/useb-ocr-wasm-parser.js?ver=v1.40.12';
+import usebOCRAPIParser from './helpers/useb-ocr-api-parser.js?ver=v1.40.12';
+import { isSupportWasm, measure, simd } from './helpers/wasm-feature-detect.js?ver=v1.40.12';
+import ImageUtil from './helpers/image-util.js?ver=v1.40.12';
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -4880,7 +4880,7 @@ class UseBOCR {
     }
   }
   get version() {
-    return 'v1.40.11';
+    return 'v1.40.12';
   }
 
   // 기존 동작: 모듈 로드 후 카메라 권한 요청
