@@ -267,11 +267,8 @@ async function __onInProgressChangeWASM(
 
     // captureUI
     if (useCaptureUI) {
-      if (showCaptureUI) {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'flex' });
-      } else {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'none' });
-      }
+      const capture = document.querySelector('[data-useb-ocr="captureUIWrap"]');
+      if (capture) capture.style.display = showCaptureUI ? 'flex' : 'none';
     }
 
     await ocr.__sleep(1); // for UI update
@@ -376,11 +373,8 @@ async function __onInProgressChangeServer(
 
     // captureUI
     if (useCaptureUI) {
-      if (showCaptureUI) {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'flex' });
-      } else {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'none' });
-      }
+      const capture = document.querySelector('[data-useb-ocr="captureUIWrap"]');
+      if (capture) capture.style.display = showCaptureUI ? 'flex' : 'none';
     }
 
     await ocr.__sleep(1); // for UI update

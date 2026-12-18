@@ -39,13 +39,29 @@ body {
   border-radius: 3vmin;
 }
 
+[data-useb-ocr='previewUIWrap'] {
+  container-type: size;
+}
+
 .preview-ui {
   display: flex;
   border-radius: 3vmin;
   background-color: #fff;
   justify-content: center;
   align-items: center;
-  border: 6vmin solid #fff;
+  padding: 24px;
+  padding: clamp(12px, 4vmin, 24px);
+  padding: clamp(12px, 4cqmin, 24px);
+}
+
+.preview-ui .text-info {
+  font-size: clamp(0.875rem, 3.2vmin, 1.125rem);
+  font-size: clamp(0.875rem, 3.2cqmin, 1.125rem);
+  line-height: 1.4;
+}
+
+.preview-ui > :not([data-useb-ocr='previewImage']) {
+  flex-shrink: 0;
 }
 
 .top-ui-logo {
@@ -170,9 +186,4 @@ input:checked + .slider:before {
 
 .slider.round:before {
   border-radius: 50%;
-}
-
-*::-webkit-media-controls-start-playback-button {
-  display: none !important;
-  -webkit-appearance: none;
 }

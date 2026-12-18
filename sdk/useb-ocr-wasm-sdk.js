@@ -1,4 +1,4 @@
-import UseBOCR from './ocr.js?ver=v1.40.12';
+import UseBOCR from './ocr.js?ver=v1.41.0';
 
 const ocr = new UseBOCR();
 let targetOrigin = null;
@@ -8,19 +8,6 @@ const PRELOAD_TYPE = {
 };
 
 let preloadType = PRELOAD_TYPE['PRELOAD_TYPE_BRWOSER']; // default;
-
-function createBridgeErrorResult(error) {
-  const result = {
-    result: 'error',
-    error_message: error && error.message,
-  };
-
-  if (error && error.errorCode) {
-    result.error_code = error.errorCode;
-  }
-
-  return result;
-}
 
 async function preloadOCR(settings) {
   ocr.init(settings);
@@ -47,7 +34,6 @@ const messageHandler = async (e) => {
       return;
     }
 
-    console.debug('messageHandler()', response);
 
     let data;
 
@@ -112,7 +98,6 @@ const messageHandler = async (e) => {
 };
 
 function serverOCRPreprocessor(result) {
-  console.log('serverOCRPreprocessor', { result });
   return result;
 }
 
@@ -123,7 +108,9 @@ document.addEventListener('message', messageHandler);
 window.usebwasmocrreceive = messageHandler;
 
 function sendErrorResult(error) {
-  sendResult(createBridgeErrorResult(error));
+  const result = { result: 'error', error_message: error && error.message };
+  if (error && error.errorCode) result.error_code = error.errorCode;
+  sendResult(result);
 }
 
 function getPlatformInfomation() {
@@ -175,7 +162,6 @@ window.platform = {};
 getPlatformInfomation();
 
 function sendResult(result) {
-  console.debug('sendResult', result);
   const returnMessage = btoa(encodeURIComponent(JSON.stringify(result)));
   if (result.preloadType === PRELOAD_TYPE['PRELOAD_TYPE_WEBVIEW'] && result.result === 'preloaded') {
     window.parent.postMessage(returnMessage, targetOrigin);
@@ -198,8 +184,7 @@ function sendResult(result) {
 }
 
 // function sendResult(result) {
-//   console.debug('sendResult', result);
-//   const returnMessage = btoa(encodeURIComponent(JSON.stringify(result)));
+// //   const returnMessage = btoa(encodeURIComponent(JSON.stringify(result)));
 //   if (window.parent) {
 //     // Browser iframe
 //     window.parent.postMessage(returnMessage, targetOrigin);
@@ -223,6 +208,11 @@ function onPreloaded() {
   console.log('ocr-wasm-sdk onPreloaded');
   sendResult({ result: 'preloaded', preloadType });
 }
+
+function waitForUIUpdate() {
+  return new Promise((resolve) => setTimeout(resolve, 1));
+}
+
 async function __onInProgressChangeWASM(
   ocrMode,
   ocrType,
@@ -326,14 +316,11 @@ async function __onInProgressChangeWASM(
 
     // captureUI
     if (useCaptureUI) {
-      if (showCaptureUI) {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'flex' });
-      } else {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'none' });
-      }
+      const capture = document.querySelector('[data-useb-ocr="captureUIWrap"]');
+      if (capture) capture.style.display = showCaptureUI ? 'flex' : 'none';
     }
 
-    await ocr.__sleep(1); // for UI update
+    await waitForUIUpdate();
   }
 }
 
@@ -435,14 +422,11 @@ async function __onInProgressChangeServer(
 
     // captureUI
     if (useCaptureUI) {
-      if (showCaptureUI) {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'flex' });
-      } else {
-        ocr.__setStyle(ocr.__captureUIWrap, { display: 'none' });
-      }
+      const capture = document.querySelector('[data-useb-ocr="captureUIWrap"]');
+      if (capture) capture.style.display = showCaptureUI ? 'flex' : 'none';
     }
 
-    await ocr.__sleep(1); // for UI update
+    await waitForUIUpdate();
   }
 }
 
